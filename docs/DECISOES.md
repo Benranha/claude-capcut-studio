@@ -103,3 +103,11 @@ A narração somou 57,4 s contra 45 s de vídeo. Em vez de cortar o roteiro apro
 Legendas geradas da própria narração: Whisper local em cada MP3, depois `add_auto_subtitles` por cena, que já desloca as marcas para a posição da cena na timeline. 37 legendas, em `transform_y -0.70` para não bater no texto de design das cenas.
 
 **O kit recusou substituir o projeto**, porque ele tinha mudado no CapCut depois do último save. A mensagem ofereceu `capcut_open_project` ou `overwrite=true`. Nenhum dos dois foi usado sem autorização: a versão legendada foi salva com outro nome, `TNC Short Einstein 60s legendado`, deixando a versão do usuário intacta. Essa é a conduta padrão quando o usuário pode ter editado.
+
+## 07/12/2026: a trilha, e por que sem ducking
+
+O usuário escolheu a música e a colocou no CapCut. Ao abrir o projeto com `capcut_open_project`, os clipes dele apareceram travados para edição: a música por referir "um material que o kit não conhece (beats)", porque o CapCut gravou detecção de batida nela, e as faixas de narração por uma divergência de dois centésimos entre a duração na timeline e a do arquivo. Ou seja, o kit soma faixas mas não ajusta volume de clipe existente.
+
+**Medição que mudou a recomendação:** a narração ocupa 57,47 s dos 60,1 s, 95,6% do tempo, e os únicos trechos sem voz são seis buracos de menos de meio segundo nas trocas de cena. Ducking existe para trechos longos de música sozinha. Aqui ele só produziria bombeamento em intervalos de 0,4 s. A decisão foi volume constante.
+
+O usuário então exportou a música para `~/Movies/CapCut/1207.MP3`. A transcrição confirmou que é instrumental puro: o Whisper só devolveu alucinações típicas de faixa sem fala. A trilha entrou por `add_background_music` com `duck_under` nulo, volume 0,15, fade in de 1 s e fade out de 2,5 s, salva como `TNC Short Einstein 60s completo`.
