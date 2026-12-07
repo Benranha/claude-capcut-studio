@@ -52,7 +52,8 @@ Dentro do estúdio o mcp-video também já está ligado ao mesmo HyperFrames, en
 - **Determinismo obrigatório:** nada de `Math.random()` sem semente, relógio, `setTimeout`, `requestAnimationFrame` movendo a imagem, nem dado buscado durante a renderização. Imagens, vídeo e fontes vão em `source/assets/` por caminho relativo.
 - **Legibilidade:** mínimo de 48 px num quadro de 1080 de largura, contraste forte. Em 9:16, nada essencial no quinto de baixo, no décimo de cima nem na borda direita.
 - **Tempo de leitura:** cerca de 3 palavras por segundo, nunca menos de 1,5 segundo por linha.
-- **O primeiro quadro conta.** Animação que começa em opacidade zero deixa o quadro inicial vazio. Se a cena abre o vídeo, comece já com algo na tela ou aceite que o primeiro quadro é só o fundo.
+- **O primeiro quadro conta.** Animação que começa em opacidade zero deixa o quadro inicial vazio. Em Short, esse quadro é a miniatura no player. Comece com o essencial já composto e deixe o movimento para o que muda.
+- **A duração da cena sai da narração, não do palpite.** Se o vídeo é falado, gere ou grave o áudio primeiro, meça com `ffprobe` e só então defina `data-duration`, com uns 0,4 segundo de folga. Num teste real a narração somou 57,4 segundos contra 45 de cenas planejadas: esticar as cenas preserva o roteiro aprovado, cortar o roteiro não. Depois de esticar, reposicione os momentos de tela para caírem junto com a frase correspondente.
 
 ### Identidade visual
 

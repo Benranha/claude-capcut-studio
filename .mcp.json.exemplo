@@ -1,0 +1,16 @@
+{
+  "_leia": "Este arquivo e so um exemplo. O instalar.sh escreve o .mcp.json de verdade, com os caminhos do seu computador. Nao edite este aqui.",
+  "mcpServers": {
+    "capcut-local": {
+      "command": "node",
+      "args": ["/CAMINHO/DA/SUA/PASTA/vendor/capcut-mcp-kit/capcut-mcp-server/dist/index.js"],
+      "env": { "CAPCUT_API_URL": "http://localhost:9001" }
+    },
+    "mcp-video": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "mcp-video", "mcp-video"],
+      "env": { "MCP_VIDEO_HYPERFRAMES_COMMAND": "/Users/VOCE/.cache/promptcut/hyperframes-0.8.185/node_modules/.bin/hyperframes" }
+    }
+  }
+}

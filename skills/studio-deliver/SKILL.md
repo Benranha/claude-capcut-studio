@@ -19,7 +19,7 @@ Regras:
 
 - **Primeira vez com aquele nome:** salva direto.
 - **Mesmo nome, mesmo draft:** substitui, e a versão anterior vai para `~/Movies/CapCut MCP Backups`. Nada é apagado.
-- **Projeto que este draft não salvou, ou que foi alterado no CapCut depois:** só com `overwrite: true`, e isso exige o usuário pedir aquele projeto. Para somar a um projeto que ele editou, o caminho certo é `capcut_open_project`, não `overwrite`.
+- **Projeto que este draft não salvou, ou que foi alterado no CapCut depois:** o kit recusa, e está certo. **Não use `overwrite` para contornar.** O usuário pode ter editado. Salve com outro nome, diga que as duas versões estão lado a lado e deixe ele comparar e apagar a que não quiser. Para somar a um projeto que ele editou, use `capcut_open_project`.
 
 Leia os avisos da resposta. O save avisa, por exemplo, buraco na faixa principal, que o CapCut vai fechar. Avisos não são decoração: repasse ao usuário.
 

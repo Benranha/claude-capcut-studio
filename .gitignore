@@ -12,3 +12,6 @@ config.json
 .DS_Store
 /test-state/
 .hyperframes/
+
+# gerado pelo instalar.sh, com os caminhos de cada computador
+.mcp.json

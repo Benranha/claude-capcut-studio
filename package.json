@@ -2,9 +2,15 @@
   "name": "claude-capcut-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Estúdio de edição de vídeo no Claude Code com CapCut Desktop",
+  "description": "Estúdio de vídeo que você usa conversando, com o CapCut Desktop como ambiente de edição",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test tests/" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "doutor": "node scripts/preflight.mjs",
+    "instalar": "./instalar.sh"
+  }
 }
