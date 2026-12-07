@@ -43,5 +43,6 @@ Verificado neste Mac em 06/12/2026: macOS 27.0, Apple Silicon, 16 GB, CapCut Des
 
 - **Disco apertado.** Com cerca de 4,6 GB livres, cabe o kit e o modelo Whisper pequeno. O modelo `turbo` ocupa 1,6 GB e deixa pouca folga. Comece com `small`.
 - **Python 3.15 não serve** para o venv do kit: `torch` e `mlx` nas versões fixadas só têm wheel para Apple Silicon até o 3.14. O venv deste repositório foi criado com `python3.14`.
-- **CapCut 9.9.0 contra template de 6.5.0.** O kit escreve um projeto com versão interna mais antiga do que a que o CapCut 9.9 grava. O resultado do teste de formato está em `docs/DECISOES.md`.
+- **CapCut 9.9.0 aceita o template de 6.5.0 do kit,** provado em 06/12/2026: ele abre o projeto, migra a versão interna para 195.0.0, acrescenta as chaves que faltavam e cria a pasta `Timelines/`, preservando faixas, clipes, keyframes e texto. Detalhes em `docs/DECISOES.md`.
+- **A miniatura do projeto fica preta** na lista do CapCut, porque o kit não gera `draft_cover.jpg`.
 - 16 GB de RAM: não transcreva com o CapCut e um navegador pesado abertos.

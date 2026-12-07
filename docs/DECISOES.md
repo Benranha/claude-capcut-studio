@@ -58,23 +58,23 @@ Conferido no que foi gravado: canvas 1080x1920 com razão `9:16`, 30 fps, duraç
 
 Ressalva importante: esse 00:15 vem do campo `tm_duration` do `draft_meta_info.json`, que o próprio kit escreve. Então a listagem prova que o CapCut aceita a pasta e lê o metadado, mas **não prova** que ele interpreta a timeline. A miniatura sai preta porque o kit não gera `draft_cover.jpg`.
 
-### Pendente: abrir o projeto e ver a timeline
+### 06/12/2026, parte 3: PROVADO, o CapCut 9.9 abre o projeto
 
-A automação de interface do macOS está bloqueada (o osascript não tem acesso assistivo), então o duplo clique no projeto precisa ser feito à mão. Abra `STUDIO-TESTE-01` no CapCut e confira:
+O projeto foi aberto no CapCut 9.9.0 e a timeline carregou inteira. Visto na tela:
 
-- a timeline carrega com 5 clipes na faixa principal, com cortes secos entre eles
-- o título "Teste do estudio" aparece nos 3 primeiros segundos
-- a trilha vai do começo ao fim, com fade no final
-- o logo fica no canto
-- o primeiro trecho tem um leve zoom (punch-in)
+- quatro faixas na ordem certa: texto com "Teste do estudio", imagem `image_5ad27849414b7e96.png` cobrindo 14 s, vídeo com os cinco clipes cortados, e a trilha `audio_35ae118b7436f198.mp3` com o desenho do fade nas pontas
+- painel de detalhes: proporção 9:16, 30.00 fps, caminho correto, mídia importada marcada como "Stay in original location"
+- o player no fim da timeline, em 00:00:14:13, mostrava o contador do arquivo original em **19 s**. Isso confirma que os cortes por pausa são reais: 20 s de origem viraram 14,4 s de timeline
 
-Depois de abrir e **fechar** o projeto, dá para confirmar objetivamente que o CapCut interpretou a timeline, comparando o que ele reescreveu:
+Confirmação objetiva pelo arquivo, com `scripts/verifica-abertura.mjs`: o CapCut reescreveu o projeto mantendo as quatro faixas e os oito clipes, duração 14,4 s.
 
-```bash
-node ~/claude-capcut-studio/scripts/verifica-abertura.mjs
-```
+**O CapCut atualiza o projeto no lugar.** Ao abrir, ele subiu `new_version` de 110.0.0 para 195.0.0, acrescentou as oito chaves que faltavam (`draft_type`, `function_assistant_info`, `is_drop_frame_timecode`, `lyrics_effects`, `mixed_track_mode_on`, `path`, `smart_ads_info`, `uneven_animation_template_info`), não removeu nenhuma, manteve o espelho `template-2.tmp` consistente e preservou os keyframes do punch-in e o texto do título.
 
-Se o CapCut tivesse falhado em ler a timeline, ele reescreveria o projeto vazio ou com menos faixas.
+**Ele também cria a pasta `Timelines/`.** Depois de aberto uma vez, o projeto ganha `Timelines/project.json` apontando para uma timeline com id próprio, com a cópia completa do conteúdo. O kit já entende esse formato: o `open_project` lê o seletor `Timelines/project.json`, a timeline principal que ele nomeia e cada cópia com seu hash. Então um projeto escrito pelo kit e depois aberto no CapCut continua podendo ser reaberto pelo kit.
+
+Conclusão: o template de 6.5.0 que o kit carrega é aceito pelo CapCut 9.9.0, que o migra sozinho. Não é preciso refazer o template.
+
+Observações menores: o CapCut não gerou `draft_cover.jpg`, então a miniatura na lista fica preta. O painel de mídia mostrou só o mp3, não o vídeo, embora o vídeo esteja na timeline.
 
 ## Escolhas de projeto
 
