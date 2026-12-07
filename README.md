@@ -1,5 +1,7 @@
 # Claude CapCut Studio
 
+![Claude CapCut Studio](docs/social-preview.png)
+
 Um estúdio de vídeo que você usa conversando. Você diz o que quer, em português
 normal, e ele monta o projeto dentro do CapCut do seu Mac.
 

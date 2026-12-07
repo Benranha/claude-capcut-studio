@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=640" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --fundo: #11161d;
+        --fundo2: #182029;
+        --creme: #f4ece1;
+        --suave: #9aa7b4;
+        --acento: #f0803c;
+        --verde: #7fb069;
+        --titulo: "Instrument Serif", Georgia, serif;
+        --ui: "Inter", -apple-system, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 640px; overflow: hidden; background: var(--fundo); }
+      #root {
+        width: 100%; height: 100%; position: relative; overflow: hidden;
+        font-family: var(--ui); padding: 68px 72px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      /* Brilho quente no canto, para o cartão não ficar chapado */
+      /* Brilho de verdade: degradê que some nas bordas, não um disco */
+      #brilho {
+        position: absolute; right: -260px; top: -300px; width: 900px; height: 900px;
+        background: radial-gradient(circle at center,
+          rgba(240,128,60,.30) 0%, rgba(240,128,60,.14) 38%, rgba(240,128,60,0) 70%);
+      }
+      .topo { display: flex; align-items: center; gap: 16px; position: relative; justify-content: space-between; }
+      .marcaBloco { display: flex; align-items: center; gap: 16px; }
+      .ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--acento); }
+      .marca {
+        font-size: 24px; font-weight: 700; letter-spacing: .16em;
+        text-transform: uppercase; color: var(--suave);
+      }
+      h1 {
+        position: relative;
+        font-family: var(--titulo); font-weight: 400;
+        font-size: 96px; line-height: 1.02; color: var(--creme);
+        letter-spacing: -0.01em; margin-top: 6px;
+      }
+      h1 .em { color: var(--acento); font-style: italic; }
+      .lead {
+        position: relative;
+        font-size: 32px; line-height: 1.38; color: var(--suave);
+        max-width: 820px; margin-top: 22px; font-weight: 400;
+      }
+      .lead b { color: var(--creme); font-weight: 600; }
+      .fluxo { position: relative; display: flex; align-items: center; gap: 14px; }
+      .passo {
+        background: var(--fundo2); border-radius: 16px; white-space: nowrap;
+        padding: 18px 24px; font-size: 25px; font-weight: 600; color: var(--creme);
+        border: 1px solid rgba(244, 236, 225, .10);
+      }
+      .seta { color: var(--suave); font-size: 26px; }
+      .passo.fim { background: var(--acento); color: #11161d; border-color: transparent; }
+      .rodape { position: relative; }
+      .selos { display: flex; gap: 10px; }
+      .selo {
+        font-size: 21px; color: var(--suave); border: 1px solid rgba(154,167,180,.3);
+        border-radius: 999px; padding: 9px 18px;
+      }
+      .selo.on { color: var(--verde); border-color: rgba(127,176,105,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="capa" data-start="0" data-duration="2" data-width="1280" data-height="640">
+      <div id="brilho"></div>
+
+      <div>
+        <div class="topo">
+          <div class="marcaBloco"><div class="ponto"></div><div class="marca">Claude Code + CapCut Desktop</div></div>
+          <div class="selos">
+            <div class="selo on">roda no seu Mac</div>
+            <div class="selo on">sem enviar áudio</div>
+            <div class="selo">MIT</div>
+          </div>
+        </div>
+        <h1>Um estúdio de vídeo<br />que você usa <span class="em">conversando</span></h1>
+        <p class="lead">Você diz o que quer, em português normal. Ele transcreve, corta, legenda,
+          <b>desenha cenas novas</b> e entrega o projeto pronto no CapCut.</p>
+      </div>
+
+      <div class="rodape">
+        <div class="fluxo">
+          <div class="passo">você fala</div><div class="seta">→</div>
+          <div class="passo">ele corta</div><div class="seta">→</div>
+          <div class="passo">ele legenda</div><div class="seta">→</div>
+          <div class="passo fim">projeto pronto no CapCut</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["capa"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
