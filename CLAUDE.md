@@ -4,6 +4,12 @@ Estúdio de produção e edição de vídeo. O Claude Code é o coordenador. O C
 
 Escreva em português do Brasil, sem travessão.
 
+## Criar, não só montar
+
+O estúdio produz vídeo novo, não só edita o que foi gravado. Cena de texto, abertura, explicador, gráfico e contador são escritos em HTML e renderizados em MP4 na própria máquina, pelo HyperFrames, sem crédito e sem nuvem. Veja `studio-create`. O que não dá para desenhar, como cena fotorrealista com pessoa e câmera real, continua vindo de filmagem ou do Google Flow.
+
+A narração é do Benjamim. Voz sintetizada só como trilha de rascunho, sempre avisando que é provisória.
+
 ## Os dois mundos, e quem manda em quê
 
 | | Local (`capcut-local`) | Nuvem (`plugin:promptcut:capcut`) |
@@ -41,10 +47,11 @@ Nunca diga que revisou um vídeo sem ter olhado quadros com `capcut_view_frames`
 
 1. `studio-plan`: objetivo, público, formato, cenas, duração, plano de edição.
 2. `studio-research`: templates, materiais e geração na nuvem, se o usuário quiser.
-3. `studio-ingest`: baixa o que veio da nuvem e registra no manifest.
-4. `studio-edit`: monta o projeto local.
-5. `studio-review`: confere arquivos, duração, sincronia, proporção e quadros. Gera relatório.
-6. `studio-deliver`: salva, confirma backup, registra as alterações e lista o que falta fazer à mão.
+3. `studio-create`: cria as cenas que não existem, no HyperFrames, local e de graça.
+4. `studio-ingest`: baixa o que veio da nuvem e registra no manifest.
+5. `studio-edit`: monta o projeto local.
+6. `studio-review`: confere arquivos, duração, sincronia, proporção e quadros. Gera relatório.
+7. `studio-deliver`: salva, confirma backup, registra as alterações e lista o que falta fazer à mão.
 
 Pule etapas que não se aplicam, mas nunca pule a revisão antes de entregar.
 

@@ -11,3 +11,4 @@ config.json
 /work/
 .DS_Store
 /test-state/
+.hyperframes/

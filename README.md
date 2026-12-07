@@ -58,7 +58,7 @@ Para testar sem risco, aponte o backend para uma pasta de projetos de teste com 
 ```
 CLAUDE.md          regras do coordenador
 .mcp.json          servidor MCP local (capcut-local)
-skills/            as seis etapas: plan, research, ingest, edit, review, deliver
+skills/            as sete etapas: plan, research, create, ingest, edit, review, deliver
 scripts/           preflight, manifest, mídia sintética, relatório (Node puro, sem dependências)
 vendor/            promptcut e capcut-mcp-kit como submódulos
 docs/              arquitetura, limitações, decisões, relatório da auditoria
