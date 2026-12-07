@@ -72,7 +72,7 @@
     </style>
   </head>
   <body>
-    <div id="root" class="clip" data-composition-id="cena2" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+    <div id="root" class="clip" data-composition-id="cena2" data-start="0" data-duration="13.5" data-width="1080" data-height="1920">
       <div id="palco">
         <div class="faixa" id="faixa1"></div>
         <div class="faixa" id="faixa2"></div>
@@ -114,7 +114,7 @@
       // que é exatamente o que a narração afirma, com a fonte na tela.
       gsap.set("#lobo", { transformOrigin: "316px 150px", scale: 1 });
       tl.to("#lobo", { scale: 1.15, duration: 1.6, ease: "power2.out" }, 1.0);
-      tl.to("#lobo", { scale: 1.11, duration: 4.4, ease: "sine.inOut" }, 2.8);
+      tl.to("#lobo", { scale: 1.11, duration: 9.8, ease: "sine.inOut" }, 2.8);
 
       const contador = { v: 0 };
       tl.to(contador, {
@@ -122,9 +122,9 @@
         onUpdate: () => { numero.textContent = Math.round(contador.v) + "%"; }
       }, 1.0);
 
-      tl.fromTo("#area", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 3.4);
-      tl.fromTo("#fonte", { opacity: 0.001 }, { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 4.0);
-      tl.to("#cartao", { y: -18, duration: 4.6, ease: "sine.inOut" }, 3.0);
+      tl.fromTo("#area", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 10.4);
+      tl.fromTo("#fonte", { opacity: 0.001 }, { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 11.2);
+      tl.to("#cartao", { y: -18, duration: 10.0, ease: "sine.inOut" }, 3.0);
 
       window.__timelines["cena2"] = tl;
       tl.seek(0);

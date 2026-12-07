@@ -75,7 +75,7 @@
     </style>
   </head>
   <body>
-    <div id="root" class="clip" data-composition-id="cena3" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+    <div id="root" class="clip" data-composition-id="cena3" data-start="0" data-duration="11.1" data-width="1080" data-height="1920">
       <div id="palco">
         <div class="faixa" id="faixa1"></div>
         <div class="faixa" id="faixa2"></div>
@@ -114,8 +114,8 @@
       tl.fromTo("#ladoE", { y: 0 }, { y: 14, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.2);
 
       // A velocidade da luz entra escrita por inteiro, sem arredondar
-      tl.fromTo("#luz", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 4.4);
-      tl.fromTo("#numeroLuz", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 }, 5.2);
+      tl.fromTo("#luz", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 8.2);
+      tl.fromTo("#numeroLuz", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 }, 9.0);
 
       window.__timelines["cena3"] = tl;
       tl.seek(0);

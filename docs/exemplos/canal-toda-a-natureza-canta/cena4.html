@@ -63,7 +63,7 @@
     </style>
   </head>
   <body>
-    <div id="root" class="clip" data-composition-id="cena4" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+    <div id="root" class="clip" data-composition-id="cena4" data-start="0" data-duration="9.4" data-width="1080" data-height="1920">
       <div id="palco">
         <div class="faixa" id="faixa1"></div>
 
@@ -123,14 +123,14 @@
       caminhos.forEach(c => c.el.setAttribute("d", caminho(c.y, estado.afundar)));
 
       tl.to(estado, {
-        afundar: 170, duration: 3.2, ease: "power2.out",
+        afundar: 170, duration: 4.4, ease: "power2.out",
         onUpdate: () => caminhos.forEach(c => c.el.setAttribute("d", caminho(c.y, estado.afundar)))
       }, 0.4);
 
-      tl.fromTo("#planeta", { y: -40 }, { y: 26, duration: 3.2, ease: "power2.out" }, 0.4);
-      tl.to("#planeta", { y: 36, duration: 4.0, ease: "sine.inOut" }, 3.8);
+      tl.fromTo("#planeta", { y: -40 }, { y: 26, duration: 4.4, ease: "power2.out" }, 0.4);
+      tl.to("#planeta", { y: 36, duration: 4.4, ease: "sine.inOut" }, 4.9);
 
-      tl.fromTo("#frase", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.8);
+      tl.fromTo("#frase", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.3);
 
       window.__timelines["cena4"] = tl;
       tl.seek(0);

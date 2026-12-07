@@ -111,7 +111,7 @@
       class="clip"
       data-composition-id="cena5"
       data-start="0"
-      data-duration="8"
+      data-duration="11.6"
       data-width="1080"
       data-height="1920"
     >
@@ -160,8 +160,8 @@
       // O satélite atravessa a órbita de ponta a ponta durante toda a cena
       // O satélite cruza o céu acompanhando a curva da órbita
       gsap.set("#satelite", { x: -400, y: 60, rotation: -12 });
-      tl.to("#satelite", { x: 0, y: -14, rotation: 0, duration: 3.8, ease: "sine.inOut" }, 0.2);
-      tl.to("#satelite", { x: 400, y: 60, rotation: 12, duration: 3.8, ease: "sine.inOut" }, 4.0);
+      tl.to("#satelite", { x: 0, y: -14, rotation: 0, duration: 5.6, ease: "sine.inOut" }, 0.2);
+      tl.to("#satelite", { x: 400, y: 60, rotation: 12, duration: 5.6, ease: "sine.inOut" }, 5.8);
 
       // O número conta até 38, que é o dado exato que a narração cita
       const contador = { v: 0 };
@@ -171,11 +171,11 @@
       }, 0.25);
 
       // A frase e a fonte citada chegam depois, sem deixar o quadro inicial vazio
-      tl.fromTo("#frase", { y: 28, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.9);
-      tl.fromTo("#fonte", { opacity: 0.001 }, { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 1.6);
+      tl.fromTo("#frase", { y: 10, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.05);
+      tl.fromTo("#fonte", { opacity: 0.001 }, { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 3.5);
 
       // Respiração lenta do cartão, para o plano não ficar parado sob a narração
-      tl.to("#cartao", { y: -20, duration: 5.4, ease: "sine.inOut" }, 2.2);
+      tl.to("#cartao", { y: -20, duration: 8.6, ease: "sine.inOut" }, 2.6);
 
       window.__timelines["cena5"] = tl;
       tl.seek(0);
