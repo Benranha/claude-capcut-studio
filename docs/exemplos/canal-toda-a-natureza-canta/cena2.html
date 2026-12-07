@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --azul-profundo: #0f4260; --azul-escuro: #1f4e68; --azul-vivo: #1583a8;
+        --laranja-sobre-creme: #9c3e09; --laranja: #f88f22; --dourado: #fbb931;
+        --oliva: #7a8f1f; --folha: #93ae23; --creme: #ffe3b3;
+        --titulo: "Lora", Georgia, serif; --texto: "Carlito", Calibri, system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul-profundo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--texto); }
+      #palco { position: absolute; inset: 0; overflow: hidden; }
+
+      .faixa { position: absolute; left: -60px; right: -60px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
+      #faixa1 { top: 160px; height: 820px; background: var(--azul-escuro); }
+      #faixa2 { top: 1240px; height: 860px; background: var(--azul-vivo); opacity: .4; }
+
+      /* Aviso de honestidade: a frase de abertura é atribuída, não confirmada */
+      #atribuida {
+        position: absolute; left: 90px; right: 90px; top: 200px;
+        display: flex; align-items: center; gap: 18px;
+        font-family: var(--texto); font-size: 36px; font-weight: 700; color: var(--dourado);
+        letter-spacing: .04em;
+      }
+      .selo { width: 18px; height: 18px; border-radius: 50%; background: var(--dourado); flex: 0 0 auto; }
+
+      /* Cérebro recortado em papel, desenhado em SVG para ler como cérebro mesmo */
+      #cabeca { position: absolute; left: 50%; top: 280px; margin-left: -320px; width: 640px; height: 560px; }
+      #cabeca .massa { fill: var(--creme); }
+      #cabeca .lobo { fill: var(--laranja); }
+      #cabeca .sulco { fill: none; stroke: var(--azul-profundo); stroke-width: 11; stroke-linecap: round; opacity: .32; }
+      #cabeca .cerebelo { fill: var(--folha); }
+      #cabeca .tronco { fill: var(--oliva); }
+
+      .cartao {
+        position: absolute; left: 90px; right: 90px; top: 880px;
+        background: var(--creme); border-radius: 36px; padding: 56px 56px 50px;
+        box-shadow: 0 24px 0 rgba(15, 66, 96, .25);
+        transform: rotate(-1deg);
+      }
+      .rotulo {
+        font-family: var(--texto); font-weight: 700; font-size: 34px;
+        letter-spacing: .16em; text-transform: uppercase; color: var(--azul-profundo);
+      }
+      .numero {
+        font-family: var(--titulo); font-weight: 700; font-size: 210px; line-height: .95;
+        color: var(--laranja-sobre-creme); margin-top: 8px;
+      }
+      .explica {
+        font-family: var(--titulo); font-weight: 600; font-size: 52px; line-height: 1.2;
+        color: var(--azul-escuro); margin-top: 10px;
+      }
+      #area {
+        position: absolute; left: 90px; right: 90px; top: 1340px;
+        font-family: var(--titulo); font-weight: 500; font-size: 56px; line-height: 1.26; color: var(--creme);
+      }
+      #area b { color: var(--dourado); font-weight: 700; }
+      #fonte {
+        position: absolute; left: 90px; right: 90px; top: 1450px;
+        display: flex; align-items: center; gap: 18px;
+        font-family: var(--texto); font-size: 34px; color: var(--creme); opacity: .85;
+      }
+      #grao { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="clip" data-composition-id="cena2" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="palco">
+        <div class="faixa" id="faixa1"></div>
+        <div class="faixa" id="faixa2"></div>
+
+        <div id="atribuida"><span class="selo"></span><span>Frase atribuída a Einstein</span></div>
+
+        <svg id="cabeca" viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg">
+          <path class="massa" d="M60,210 C50,140 110,70 200,62 C280,55 360,95 380,160 C400,225 370,300 300,315 C240,328 150,320 100,290 C70,272 66,245 60,210 Z" />
+          <path class="lobo" id="lobo" d="M250,70 C310,70 370,105 382,160 C386,180 384,198 378,214 C330,210 280,190 250,160 C236,146 232,100 250,70 Z" />
+          <path class="sulco" d="M110,150 C150,130 190,160 230,140" />
+          <path class="sulco" d="M100,200 C150,180 200,215 255,195" />
+          <path class="sulco" d="M120,250 C170,235 215,265 265,248" />
+          <path class="sulco" d="M292,244 C320,234 346,250 366,238" />
+          <circle class="cerebelo" cx="318" cy="300" r="44" />
+          <rect class="tronco" x="268" y="312" width="38" height="66" rx="18" />
+        </svg>
+
+        <div class="cartao" id="cartao">
+          <div class="rotulo">Lobos parietais</div>
+          <div class="numero" id="numero">15%</div>
+          <div class="explica">maiores que a média</div>
+        </div>
+
+        <p id="area">A área que <b>imagina o espaço</b>.</p>
+        <div id="fonte"><span class="selo"></span><span>Segundo a Universidade McMaster</span></div>
+
+        <svg id="grao" xmlns="http://www.w3.org/2000/svg">
+          <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /></filter>
+          <rect width="100%" height="100%" filter="url(#papel)" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const numero = document.getElementById("numero");
+
+      // Quadro 0 já composto. O lobo parietal cresce para mostrar os 15%,
+      // que é exatamente o que a narração afirma, com a fonte na tela.
+      gsap.set("#lobo", { transformOrigin: "316px 150px", scale: 1 });
+      tl.to("#lobo", { scale: 1.15, duration: 1.6, ease: "power2.out" }, 1.0);
+      tl.to("#lobo", { scale: 1.11, duration: 4.4, ease: "sine.inOut" }, 2.8);
+
+      const contador = { v: 0 };
+      tl.to(contador, {
+        v: 15, duration: 1.4, ease: "power2.out",
+        onUpdate: () => { numero.textContent = Math.round(contador.v) + "%"; }
+      }, 1.0);
+
+      tl.fromTo("#area", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 3.4);
+      tl.fromTo("#fonte", { opacity: 0.001 }, { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 4.0);
+      tl.to("#cartao", { y: -18, duration: 4.6, ease: "sine.inOut" }, 3.0);
+
+      window.__timelines["cena2"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

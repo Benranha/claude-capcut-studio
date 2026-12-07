@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --azul-profundo: #0f4260; --azul-escuro: #1f4e68; --azul-vivo: #1583a8;
+        --laranja-sobre-creme: #9c3e09; --laranja: #f88f22; --dourado: #fbb931;
+        --oliva: #7a8f1f; --folha: #93ae23; --creme: #ffe3b3;
+        --titulo: "Lora", Georgia, serif; --texto: "Carlito", Calibri, system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul-profundo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--texto); }
+      #palco { position: absolute; inset: 0; overflow: hidden; }
+
+      .faixa { position: absolute; left: -60px; right: -60px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
+      #faixa1 { top: 120px; height: 700px; background: var(--azul-escuro); }
+
+      #tempoDepois {
+        position: absolute; left: 90px; top: 210px;
+        background: var(--dourado); color: var(--azul-profundo);
+        font-family: var(--texto); font-weight: 700; font-size: 40px;
+        letter-spacing: .1em; padding: 16px 30px; border-radius: 16px;
+        transform: rotate(-2deg); box-shadow: 0 14px 0 rgba(15, 66, 96, .25);
+      }
+      #titulo {
+        position: absolute; left: 90px; right: 90px; top: 330px;
+        font-family: var(--titulo); font-weight: 700; font-size: 86px; line-height: 1.08;
+        color: var(--creme);
+      }
+      #titulo b { color: var(--dourado); }
+
+      /* O lençol do espaço-tempo, desenhado em SVG e afundado pelo planeta */
+      #lencol { position: absolute; left: 0; right: 0; top: 620px; height: 820px; }
+      #lencol path { fill: none; stroke: var(--azul-vivo); stroke-width: 5; opacity: .85; }
+      #lencol path.forte { stroke: var(--laranja); opacity: .9; stroke-width: 6; }
+
+      /* Planeta recortado em papel, pousado no lençol */
+      #planeta {
+        position: absolute; left: 50%; top: 880px; margin-left: -135px;
+        width: 270px; height: 270px; border-radius: 50%;
+        background: var(--oliva);
+        box-shadow: 0 22px 0 rgba(15, 66, 96, .3);
+      }
+      #planeta::after {
+        content: ""; position: absolute; left: 36px; top: 52px; width: 120px; height: 72px;
+        background: var(--folha); border-radius: 50% 50% 44% 44% / 60% 60% 40% 40%;
+      }
+
+      #frase {
+        position: absolute; left: 90px; right: 90px; top: 1360px;
+        font-family: var(--titulo); font-weight: 500; font-size: 56px; line-height: 1.26;
+        color: var(--creme);
+      }
+      #frase b { color: var(--dourado); font-weight: 700; }
+      #grao { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="clip" data-composition-id="cena4" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="palco">
+        <div class="faixa" id="faixa1"></div>
+
+        <div id="tempoDepois">Dez anos depois</div>
+        <h1 id="titulo">A gravidade é uma<br /><b>curva no espaço</b></h1>
+
+        <svg id="lencol" viewBox="0 0 1080 820" xmlns="http://www.w3.org/2000/svg">
+          <g id="linhas"></g>
+        </svg>
+
+        <div id="planeta"></div>
+
+        <p id="frase">Um planeta afunda o espaço como uma <b>bola pesada num lençol</b>.</p>
+
+        <svg id="grao" xmlns="http://www.w3.org/2000/svg">
+          <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /></filter>
+          <rect width="100%" height="100%" filter="url(#papel)" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      // O lençol é desenhado por código, com valores fixos: nada aleatório, nada de relógio.
+      const grupo = document.getElementById("linhas");
+      const LINHAS = 9;
+      const CENTRO_X = 540;
+      const CENTRO_Y = 400;
+
+      // Cada linha horizontal afunda perto do centro, proporcional à distância do planeta
+      function caminho(yBase, afundar) {
+        const pts = [];
+        for (let i = 0; i <= 36; i++) {
+          const x = (1080 / 36) * i;
+          const dx = (x - CENTRO_X) / 300;
+          const dy = (yBase - CENTRO_Y) / 260;
+          const queda = afundar * Math.exp(-(dx * dx + dy * dy));
+          pts.push(`${x.toFixed(1)},${(yBase + queda).toFixed(1)}`);
+        }
+        return "M" + pts.join(" L");
+      }
+
+      const caminhos = [];
+      for (let l = 0; l < LINHAS; l++) {
+        const y = 90 + l * 80;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        if (l === 4) p.setAttribute("class", "forte");
+        p.setAttribute("d", caminho(y, 0));
+        grupo.appendChild(p);
+        caminhos.push({ el: p, y });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // No quadro 0 o lençol já está um pouco afundado, para a miniatura não sair vazia,
+      // e a cena aprofunda a curva conforme o planeta pesa.
+      const estado = { afundar: 60 };
+      caminhos.forEach(c => c.el.setAttribute("d", caminho(c.y, estado.afundar)));
+
+      tl.to(estado, {
+        afundar: 170, duration: 3.2, ease: "power2.out",
+        onUpdate: () => caminhos.forEach(c => c.el.setAttribute("d", caminho(c.y, estado.afundar)))
+      }, 0.4);
+
+      tl.fromTo("#planeta", { y: -40 }, { y: 26, duration: 3.2, ease: "power2.out" }, 0.4);
+      tl.to("#planeta", { y: 36, duration: 4.0, ease: "sine.inOut" }, 3.8);
+
+      tl.fromTo("#frase", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 3.8);
+
+      window.__timelines["cena4"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

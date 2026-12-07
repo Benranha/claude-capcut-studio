@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --azul-profundo: #0f4260; --azul-escuro: #1f4e68; --azul-vivo: #1583a8;
+        --laranja-sobre-creme: #9c3e09; --laranja: #f88f22; --dourado: #fbb931;
+        --oliva: #7a8f1f; --folha: #93ae23; --creme: #ffe3b3;
+        --titulo: "Lora", Georgia, serif; --texto: "Carlito", Calibri, system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul-profundo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--texto); }
+      #palco { position: absolute; inset: 0; overflow: hidden; }
+
+      .faixa { position: absolute; left: -60px; right: -60px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
+      #faixa1 { top: 140px; height: 760px; background: var(--azul-escuro); }
+      #faixa2 { top: 1320px; height: 900px; background: var(--azul-vivo); opacity: .4; }
+
+      /* Dois cartões de papel, um para cada sensação de tempo */
+      .cartao {
+        position: absolute; left: 90px; right: 90px;
+        background: var(--creme); border-radius: 36px; padding: 52px 56px 48px;
+        box-shadow: 0 24px 0 rgba(15, 66, 96, .25);
+      }
+      #cartaoA { top: 420px; transform: rotate(-1.4deg); }
+      #cartaoB { top: 940px; transform: rotate(1.2deg); }
+
+      .linhaTopo { display: flex; align-items: center; gap: 26px; margin-bottom: 24px; }
+      .relogio {
+        width: 118px; height: 118px; border-radius: 50%;
+        background: var(--creme); border: 10px solid var(--azul-profundo);
+        position: relative; flex: 0 0 auto;
+      }
+      .ponteiro {
+        position: absolute; left: 50%; top: 50%; width: 8px; height: 42px;
+        background: var(--laranja-sobre-creme); border-radius: 4px;
+        transform-origin: 50% 100%; margin-left: -4px; margin-top: -42px;
+      }
+      .ponteiro.curto { height: 28px; margin-top: -28px; background: var(--azul-profundo); }
+      .situacao {
+        font-family: var(--texto); font-weight: 700; font-size: 40px; line-height: 1.2;
+        color: var(--azul-profundo);
+      }
+      .parece {
+        font-family: var(--titulo); font-weight: 700; font-size: 86px; line-height: 1.05;
+        color: var(--laranja-sobre-creme); margin-top: 6px;
+      }
+      .parece small { font-family: var(--texto); font-weight: 700; font-size: 36px; color: var(--azul-escuro); display: block; margin-bottom: 8px; letter-spacing: .14em; text-transform: uppercase; }
+
+      #remate {
+        position: absolute; left: 90px; right: 90px; top: 1450px;
+        font-family: var(--titulo); font-weight: 600; font-size: 72px; line-height: 1.2;
+        color: var(--creme); text-align: center;
+      }
+      #remate b { color: var(--dourado); }
+
+      #grao { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="clip" data-composition-id="cena1" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="palco">
+        <div class="faixa" id="faixa1"></div>
+        <div class="faixa" id="faixa2"></div>
+
+        <div class="cartao" id="cartaoA">
+          <div class="linhaTopo">
+            <div class="relogio"><div class="ponteiro" id="ponteiroA"></div><div class="ponteiro curto"></div></div>
+            <div class="situacao">Uma hora ao lado<br />de alguém legal</div>
+          </div>
+          <div class="parece"><small>parece</small>um segundo</div>
+        </div>
+
+        <div class="cartao" id="cartaoB">
+          <div class="linhaTopo">
+            <div class="relogio"><div class="ponteiro" id="ponteiroB"></div><div class="ponteiro curto"></div></div>
+            <div class="situacao">Um segundo com a mão<br />perto da brasa</div>
+          </div>
+          <div class="parece"><small>parece</small>uma hora</div>
+        </div>
+
+        <p id="remate">Isso é <b>relatividade</b>.</p>
+
+        <svg id="grao" xmlns="http://www.w3.org/2000/svg">
+          <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /></filter>
+          <rect width="100%" height="100%" filter="url(#papel)" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Os dois cartões já estão na tela no quadro 0: ele é a miniatura do Short.
+      // O que se move é o tempo de cada relógio, que é a ideia da cena.
+
+      // O relógio da hora agradável corre: muitas voltas em pouco tempo
+      gsap.set("#ponteiroA", { rotation: 0 });
+      tl.to("#ponteiroA", { rotation: 1440, duration: 7.4, ease: "none" }, 0.3);
+
+      // O relógio da brasa se arrasta: menos de meia volta na cena inteira
+      gsap.set("#ponteiroB", { rotation: 0 });
+      tl.to("#ponteiroB", { rotation: 150, duration: 7.4, ease: "none" }, 0.3);
+
+      // Cada cartão dá um respiro quando a narração chega nele
+      tl.fromTo("#cartaoA", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 }, 0.4);
+      tl.fromTo("#cartaoB", { scale: 1 }, { scale: 1.03, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 }, 3.2);
+
+      // O remate é a frase que fecha a cena e serve de miniatura, então já nasce na tela.
+      // O que acontece aos 5,4s é o destaque na palavra, não a entrada.
+      tl.fromTo("#remate b", { scale: 1 }, { scale: 1.08, duration: 0.5, ease: "back.out(2)", yoyo: true, repeat: 1 }, 5.4);
+
+      window.__timelines["cena1"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

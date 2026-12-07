@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --azul-profundo: #0f4260; --azul-escuro: #1f4e68; --azul-vivo: #1583a8;
+        --laranja-sobre-creme: #9c3e09; --laranja: #f88f22; --dourado: #fbb931;
+        --oliva: #7a8f1f; --folha: #93ae23; --creme: #ffe3b3;
+        --titulo: "Lora", Georgia, serif; --texto: "Carlito", Calibri, system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul-profundo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--texto); }
+      #palco { position: absolute; inset: 0; overflow: hidden; }
+
+      .faixa { position: absolute; left: -60px; right: -60px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
+      #faixa1 { top: 120px; height: 820px; background: var(--azul-escuro); }
+      #faixa2 { top: 1300px; height: 800px; background: var(--azul-vivo); opacity: .4; }
+
+      /* Selo do ano, recortado em papel */
+      #ano {
+        position: absolute; left: 90px; top: 220px;
+        background: var(--dourado); color: var(--azul-profundo);
+        font-family: var(--texto); font-weight: 700; font-size: 44px;
+        letter-spacing: .12em; padding: 18px 34px; border-radius: 18px;
+        transform: rotate(-2deg);
+        box-shadow: 0 16px 0 rgba(15, 66, 96, .25);
+      }
+
+      /* A fórmula, que é o centro da cena */
+      #formula {
+        position: absolute; left: 90px; right: 90px; top: 380px;
+        background: var(--creme); border-radius: 40px; padding: 70px 50px 76px;
+        box-shadow: 0 26px 0 rgba(15, 66, 96, .25);
+        transform: rotate(1deg);
+        text-align: center;
+      }
+      .eq {
+        font-family: var(--titulo); font-weight: 700; font-size: 230px; line-height: 1;
+        color: var(--azul-profundo); letter-spacing: -0.01em;
+      }
+      .eq sup { font-size: 110px; vertical-align: super; line-height: 0; }
+      .eq .igual { color: var(--laranja-sobre-creme); }
+      .legenda {
+        font-family: var(--titulo); font-weight: 600; font-size: 52px; line-height: 1.22;
+        color: var(--azul-escuro); margin-top: 26px;
+      }
+
+      /* As duas pontas da equação, como dois recortes iguais */
+      #equivale { position: absolute; left: 90px; right: 90px; top: 1130px; display: flex; gap: 26px; }
+      .lado {
+        flex: 1; background: var(--creme); border-radius: 28px; padding: 34px 30px;
+        text-align: center; box-shadow: 0 18px 0 rgba(15, 66, 96, .25);
+      }
+      .lado .t { font-family: var(--texto); font-weight: 700; font-size: 44px; color: var(--azul-profundo); }
+      .lado .s { font-family: var(--texto); font-size: 32px; color: var(--laranja-sobre-creme); font-weight: 700; margin-top: 6px; }
+      #ponte {
+        width: 86px; display: flex; align-items: center; justify-content: center;
+        font-family: var(--titulo); font-size: 64px; color: var(--dourado); font-weight: 700;
+      }
+
+      /* A velocidade da luz, o número exato */
+      #luz {
+        position: absolute; left: 90px; right: 90px; top: 1400px;
+        font-family: var(--titulo); font-weight: 500; font-size: 52px; line-height: 1.26; color: var(--creme);
+      }
+      #luz b { color: var(--dourado); font-weight: 700; font-variant-numeric: tabular-nums; }
+      #grao { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="clip" data-composition-id="cena3" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+      <div id="palco">
+        <div class="faixa" id="faixa1"></div>
+        <div class="faixa" id="faixa2"></div>
+
+        <div id="ano">1905</div>
+
+        <div id="formula">
+          <div class="eq">E <span class="igual">=</span> mc<sup>2</sup></div>
+          <div class="legenda">massa e energia<br />são a mesma coisa</div>
+        </div>
+
+        <div id="equivale">
+          <div class="lado" id="ladoM"><div class="t">massa</div><div class="s">matéria parada</div></div>
+          <div id="ponte">=</div>
+          <div class="lado" id="ladoE"><div class="t">energia</div><div class="s">matéria em ação</div></div>
+        </div>
+
+        <p id="luz">Ligadas pela velocidade da luz:<br /><b id="numeroLuz">299.792.458</b> metros por segundo.</p>
+
+        <svg id="grao" xmlns="http://www.w3.org/2000/svg">
+          <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /></filter>
+          <rect width="100%" height="100%" filter="url(#papel)" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Quadro 0 já traz o ano e a fórmula: é a miniatura do Short.
+      tl.fromTo("#ano", { rotation: -2 }, { rotation: 1.5, duration: 0.6, ease: "power2.out", yoyo: true, repeat: 1 }, 0.3);
+      tl.fromTo("#formula", { scale: 1 }, { scale: 1.025, duration: 0.7, ease: "power2.out", yoyo: true, repeat: 1 }, 0.5);
+
+      // Os dois lados da equação se equilibram, um sobe enquanto o outro desce
+      tl.fromTo("#ladoM", { y: 0 }, { y: -14, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.2);
+      tl.fromTo("#ladoE", { y: 0 }, { y: 14, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.2);
+
+      // A velocidade da luz entra escrita por inteiro, sem arredondar
+      tl.fromTo("#luz", { y: 26, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 4.4);
+      tl.fromTo("#numeroLuz", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "power2.out", yoyo: true, repeat: 1 }, 5.2);
+
+      window.__timelines["cena3"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

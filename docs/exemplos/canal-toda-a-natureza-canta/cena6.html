@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --azul-profundo: #0f4260; --azul-escuro: #1f4e68; --azul-vivo: #1583a8;
+        --laranja-sobre-creme: #9c3e09; --laranja: #f88f22; --dourado: #fbb931;
+        --oliva: #7a8f1f; --folha: #93ae23; --creme: #ffe3b3;
+        --titulo: "Lora", Georgia, serif; --texto: "Carlito", Calibri, system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--azul-profundo); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--texto); }
+      #palco { position: absolute; inset: 0; overflow: hidden; }
+
+      .faixa { position: absolute; left: -60px; right: -60px; border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
+      #faixa1 { top: 150px; height: 760px; background: var(--azul-escuro); }
+      #faixa2 { top: 520px; height: 760px; background: var(--azul-vivo); opacity: .45; }
+
+      /* Sol de recorte, nascendo atrás das colinas */
+      #sol {
+        position: absolute; left: 50%; top: 700px; margin-left: -210px;
+        width: 420px; height: 420px; border-radius: 50%;
+        background: var(--dourado);
+      }
+      #halo {
+        position: absolute; left: 50%; top: 640px; margin-left: -270px;
+        width: 540px; height: 540px; border-radius: 50%;
+        background: var(--laranja); opacity: .62;
+      }
+
+      /* Colinas em camadas de papel */
+      .colina { position: absolute; left: -240px; right: -240px; height: 760px; border-radius: 50%; }
+      #colina3 { background: var(--azul-vivo); bottom: -430px; left: -300px; right: -180px; opacity: .9; }
+      #colina2 { background: var(--folha); bottom: -480px; left: -180px; right: -300px; }
+      #colina1 { background: var(--oliva); bottom: -520px; }
+
+      #remate {
+        position: absolute; left: 90px; right: 90px; top: 1180px;
+        font-family: var(--titulo); font-weight: 600; font-size: 72px; line-height: 1.2;
+        color: var(--creme); text-align: center;
+      }
+      #remate b { color: var(--dourado); font-weight: 700; }
+
+      #assinatura {
+        position: absolute; left: 90px; right: 90px; top: 1420px;
+        font-family: var(--titulo); font-weight: 700; font-size: 62px; line-height: 1.15;
+        color: var(--dourado); text-align: center; letter-spacing: .01em;
+      }
+      #grao { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply; }
+    </style>
+  </head>
+  <body>
+    <div id="root" class="clip" data-composition-id="cena6" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="palco">
+        <div class="faixa" id="faixa1"></div>
+        <div class="faixa" id="faixa2"></div>
+
+        <div id="halo"></div>
+        <div id="sol"></div>
+
+        <div class="colina" id="colina3"></div>
+        <div class="colina" id="colina2"></div>
+        <div class="colina" id="colina1"></div>
+
+        <p id="remate">Até o tempo obedece ao <b>Criador</b>.</p>
+        <div id="assinatura">Toda a natureza canta</div>
+
+        <svg id="grao" xmlns="http://www.w3.org/2000/svg">
+          <filter id="papel"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /></filter>
+          <rect width="100%" height="100%" filter="url(#papel)" />
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Cena de fechamento, 5 segundos. O quadro 0 já traz o sol e a frase,
+      // porque este é o quadro que fica parado no fim do Short.
+      tl.fromTo("#sol", { y: 40 }, { y: -30, duration: 4.6, ease: "power1.out" }, 0.2);
+      tl.fromTo("#halo", { y: 40, scale: 0.96 }, { y: -30, scale: 1.04, duration: 4.6, ease: "power1.out" }, 0.2);
+
+      tl.fromTo("#remate", { y: 20, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.4);
+      tl.fromTo("#assinatura", { y: 24, opacity: 0.001 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 1.8);
+      tl.to("#assinatura", { scale: 1.03, duration: 1.6, ease: "sine.inOut" }, 2.8);
+
+      window.__timelines["cena6"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
