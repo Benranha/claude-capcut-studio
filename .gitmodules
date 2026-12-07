@@ -1,0 +1,6 @@
+[submodule "vendor/promptcut"]
+	path = vendor/promptcut
+	url = https://github.com/dsbabbar/promptcut
+[submodule "vendor/capcut-mcp-kit"]
+	path = vendor/capcut-mcp-kit
+	url = https://github.com/simopa/capcut-mcp-kit

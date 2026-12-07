@@ -1,0 +1,16 @@
+Claude CapCut Studio
+Copyright (c) 2026 Benjamim Aranha
+
+Este repositório orquestra, sem modificar, dois projetos de terceiros incluídos como submódulos git:
+
+vendor/promptcut
+  promptcut, por dsbabbar — https://github.com/dsbabbar/promptcut — MIT License.
+
+vendor/capcut-mcp-kit
+  capcut-mcp-kit, por simopa — https://github.com/simopa/capcut-mcp-kit — MIT License (kit),
+  que por sua vez inclui cópias modificadas de:
+    VectCutAPI, por sun-guannan — Apache License 2.0 (vendor/capcut-mcp-kit/vectcut-api/LICENSE e NOTICE do kit)
+    capcut-mcp-server, por Atx-Guy — MIT License.
+
+Nenhum arquivo do plugin oficial "CapCut x Codex" é usado. CapCut é marca de seu respectivo dono.
+Este projeto não é afiliado à CapCut nem à ByteDance.

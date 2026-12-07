@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "capcut-local": {
+      "command": "node",
+      "args": ["/Users/benjamimaranha/claude-capcut-studio/vendor/capcut-mcp-kit/capcut-mcp-server/dist/index.js"],
+      "env": {
+        "CAPCUT_API_URL": "http://localhost:9001"
+      }
+    }
+  }
+}

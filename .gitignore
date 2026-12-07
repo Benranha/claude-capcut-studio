@@ -1,0 +1,13 @@
+node_modules/
+.build/
+venv*
+venvs/
+server.log
+config.json
+*.transcript.json
+*.transcript.txt
+/test-projects/
+/test-media/
+/work/
+.DS_Store
+/test-state/
