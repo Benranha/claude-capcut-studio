@@ -87,3 +87,9 @@ Observações menores: o CapCut não gerou `draft_cover.jpg`, então a miniatura
 **Regra de posse no manifest.** O campo `modo` é `local` ou `nuvem`, nunca os dois, para o mesmo vídeo não ser editado nos dois sistemas.
 
 **A revisão declara o que não verificou.** O relatório tem três listas, e a terceira existe para o estúdio nunca afirmar que olhou o que não olhou. Quadros, legendas contra a fala e mistura de áudio entram sempre nela, porque dependem de olhar e ouvir.
+
+## 07/12/2026: montagem do Short do Einstein
+
+Seis cenas criadas no HyperFrames, montadas no projeto `TNC Short Einstein 45s`: 1080x1920, 30 fps, 45 s, 5,6 MB. Cada cena entra em sequência, com corte seco. Sem áudio: a narração é gravada por último.
+
+**Achado do kit, que custou uma montagem inteira:** `add_video` sem `end` explícito grava o clipe com duração zero. A primeira tentativa saiu com os seis clipes vazios e a timeline fechando em 40 s em vez de 45. O `view_frames` denunciou, respondendo "no clip at this time on the track" em todos os tempos. Passar `start` e `end` resolve. A skill `studio-edit` registra isso.

@@ -27,6 +27,7 @@ Esta é a sequência que cobre a maioria dos casos:
 6. **Trilha:** `capcut_add_background_music` com um arquivo do usuário. Ele enche a duração em loop, faz fades e abaixa a música enquanto a voz fala. Música da biblioteca da CapCut não existe aqui.
 7. **Títulos:** `capcut_add_text`. A escala de tamanho é a do CapCut: cerca de 5 pequeno, 8 normal, 12 a 15 título grande. Posições vão de 0 a 1 a partir do canto superior esquerdo, com 0.5, 0.5 no centro.
 8. **B-roll e logo:** `capcut_add_video` e `capcut_add_image`, com `target_start` para posicionar.
+   **Sempre passe `start` e `end` no `capcut_add_video`.** Sem `end`, o clipe entra com duração zero e a timeline fecha mais curta sem erro nenhum. Confira com `capcut_get_timeline` e, na dúvida, com `capcut_view_frames`: clipe vazio responde "no clip at this time on the track".
 9. **Movimentos de câmera:** veja quadros antes com `capcut_view_frames` e só então escolha. `capcut_list_camera_moves` mostra os que já estão no draft. Zoom pode mirar um ponto com `focus`.
 10. **Transições e efeitos:** os nomes precisam ser exatos. Procure com `capcut_list_types` (por exemplo categoria `transition`, busca `dissolve`). A transição vai no clipe **anterior**.
 11. **Conferir a timeline:** `capcut_get_timeline` mostra as faixas e onde cada uma termina.
