@@ -93,3 +93,13 @@ Observações menores: o CapCut não gerou `draft_cover.jpg`, então a miniatura
 Seis cenas criadas no HyperFrames, montadas no projeto `TNC Short Einstein 45s`: 1080x1920, 30 fps, 45 s, 5,6 MB. Cada cena entra em sequência, com corte seco. Sem áudio: a narração é gravada por último.
 
 **Achado do kit, que custou uma montagem inteira:** `add_video` sem `end` explícito grava o clipe com duração zero. A primeira tentativa saiu com os seis clipes vazios e a timeline fechando em 40 s em vez de 45. O `view_frames` denunciou, respondendo "no clip at this time on the track" em todos os tempos. Passar `start` e `end` resolve. A skill `studio-edit` registra isso.
+
+## 07/12/2026: narração, legendas e a recusa de sobrescrever
+
+Narração no ElevenLabs, modelo `eleven_v4`, voz Luca (brasileira, jovem, descrita como expressiva). Contra a leitura linear: marcação de atuação trocando dentro da cena, não só entre cenas, mais reticências e uma palavra em maiúscula por cena. Duas versões por cena, 12 gerações, cerca de 19 centavos.
+
+A narração somou 57,4 s contra 45 s de vídeo. Em vez de cortar o roteiro aprovado, cada cena foi esticada para o tempo da sua fala e os momentos de tela foram resincronizados. O Short passou de 45 s para 60,1 s.
+
+Legendas geradas da própria narração: Whisper local em cada MP3, depois `add_auto_subtitles` por cena, que já desloca as marcas para a posição da cena na timeline. 37 legendas, em `transform_y -0.70` para não bater no texto de design das cenas.
+
+**O kit recusou substituir o projeto**, porque ele tinha mudado no CapCut depois do último save. A mensagem ofereceu `capcut_open_project` ou `overwrite=true`. Nenhum dos dois foi usado sem autorização: a versão legendada foi salva com outro nome, `TNC Short Einstein 60s legendado`, deixando a versão do usuário intacta. Essa é a conduta padrão quando o usuário pode ter editado.
