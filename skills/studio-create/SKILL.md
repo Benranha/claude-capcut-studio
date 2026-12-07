@@ -21,6 +21,8 @@ Tudo aqui é local e gratuito. Nada sobe para a nuvem e nenhum crédito é gasto
 
 **Regra do canal Toda a Natureza Canta:** o Benjamim é o narrador. Voz sintetizada serve só como trilha temporária para testar o tempo da cena. Nunca entregue um vídeo com voz de IA como se fosse a narração final, e diga sempre que é provisória.
 
+Ele já tinha descartado o ElevenLabs em outubro de 2026, por falta de um português do Brasil bom no plano grátis. Em 07/12/2026 ele mandou manter o motor ligado mesmo assim, para rascunho. Então ofereça quando ajudar a medir o ritmo, avise do custo em créditos e confira a qualidade do português antes de entregar a faixa.
+
 ## HyperFrames, o caminho principal
 
 Chame sempre pelo runner do promptcut, nunca por `npx` nem instalação global:
