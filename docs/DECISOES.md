@@ -47,24 +47,34 @@ O projeto gerado tem todas as chaves do real menos oito: `draft_type`, `function
 
 **Marcadores de nuvem:** o projeto gerado traz `tm_draft_cloud_*_id` em -1, exatamente como o projeto local real. Então -1 não indica projeto de nuvem. O sinal de projeto baixado da nuvem é `draft_cloud_last_action_download` verdadeiro, `tm_draft_cloud_modified` acima de zero, ou algum desses ids diferente de -1. A regra no `CLAUDE.md` foi corrigida para isso.
 
-### Pendente: confirmação visual no CapCut
+### 06/12/2026, parte 2: o save na pasta real funcionou
 
-O passo que falta é abrir o projeto no CapCut 9.9 e ver que a timeline carrega. A tentativa de salvar na pasta real foi barrada pela checagem de segurança da sessão, então fica para ser feito com autorização:
+Com o CapCut fechado e o preflight sem bloqueios, o `save_draft` gravou em
+`~/Movies/CapCut/User Data/Projects/com.lveditor.draft/STUDIO-TESTE-01`, 38 MB.
+
+Conferido no que foi gravado: canvas 1080x1920 com razão `9:16`, 30 fps, duração 14,386 s, quatro faixas (5 clipes de vídeo, 1 de áudio, 1 de imagem, 1 de texto), espelho `template-2.tmp` idêntico ao `draft_info.json`, e as três mídias copiadas para dentro da pasta do projeto, com nome por hash e todas existindo. O `draft_fold_path` aponta para a pasta real.
+
+**O CapCut 9.9.0 lista o projeto.** Depois de reiniciar o app, a tela inicial mostra `STUDIO-TESTE-01` ao lado do `1206`, com duração 00:15.
+
+Ressalva importante: esse 00:15 vem do campo `tm_duration` do `draft_meta_info.json`, que o próprio kit escreve. Então a listagem prova que o CapCut aceita a pasta e lê o metadado, mas **não prova** que ele interpreta a timeline. A miniatura sai preta porque o kit não gera `draft_cover.jpg`.
+
+### Pendente: abrir o projeto e ver a timeline
+
+A automação de interface do macOS está bloqueada (o osascript não tem acesso assistivo), então o duplo clique no projeto precisa ser feito à mão. Abra `STUDIO-TESTE-01` no CapCut e confira:
+
+- a timeline carrega com 5 clipes na faixa principal, com cortes secos entre eles
+- o título "Teste do estudio" aparece nos 3 primeiros segundos
+- a trilha vai do começo ao fim, com fade no final
+- o logo fica no canto
+- o primeiro trecho tem um leve zoom (punch-in)
+
+Depois de abrir e **fechar** o projeto, dá para confirmar objetivamente que o CapCut interpretou a timeline, comparando o que ele reescreveu:
 
 ```bash
-# com o CapCut FECHADO
-cd ~/claude-capcut-studio/vendor/capcut-mcp-kit/vectcut-api
-CAPCUT_MCP_STATE_DIR=~/claude-capcut-studio/test-state ./venv/bin/python capcut_server.py &
-T=$(cat ~/claude-capcut-studio/test-state/token)
-curl -s -X POST http://127.0.0.1:9001/save_draft \
-  -H "Content-Type: application/json" -H "X-CapCut-Kit-Token: $T" \
-  -d '{"draft_id":"dfd_cat_1796609662_1ea2c8a3","project_name":"STUDIO-TESTE-01","request_id":"prova-visual"}'
-# depois: abrir o CapCut e procurar o projeto STUDIO-TESTE-01
+node ~/claude-capcut-studio/scripts/verifica-abertura.mjs
 ```
 
-O que conferir ao abrir: a lista mostra o projeto, a timeline tem 5 clipes na faixa principal com cortes secos, o título aparece nos 3 primeiros segundos, a música vai até o fim, o logo fica no canto, e o primeiro trecho tem um leve zoom. Anote aqui o resultado.
-
-Se o CapCut 9.9 recusar o projeto, a saída é gerar um template novo a partir de um projeto criado no 9.9 e apontar o perfil do kit para ele. O `1206`, projeto vazio que já existe na pasta, serve de base.
+Se o CapCut tivesse falhado em ler a timeline, ele reescreveria o projeto vazio ou com menos faixas.
 
 ## Escolhas de projeto
 
