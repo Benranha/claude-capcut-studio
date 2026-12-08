@@ -23,7 +23,7 @@ titulo "1 de 6: conferindo o que você já tem"
 [[ "$(uname -s)" == "Darwin" ]] || falhou "Este estúdio só roda em Mac."
 
 faltando=()
-for programa in node npm ffmpeg ffprobe git; do
+for programa in node npm ffmpeg ffprobe git uvx; do
   command -v $programa >/dev/null || faltando+=$programa
 done
 if (( ${#faltando} )); then
@@ -31,14 +31,14 @@ if (( ${#faltando} )); then
   print "
 Para instalar, cole isto no Terminal e espere acabar:
 
-    brew install node ffmpeg git
+    brew install node ffmpeg git uv
 
 Se der erro dizendo que 'brew' não existe, instale o Homebrew primeiro,
 seguindo as instruções de https://brew.sh e depois rode ./instalar.sh de novo.
 "
   exit 1
 fi
-verde "   Node, ffmpeg e git: tudo no lugar."
+verde "   Node, ffmpeg, git e uv: tudo no lugar."
 
 # O backend precisa do Python 3.14. O 3.15 não serve: as versões de torch e mlx
 # que a transcrição usa ainda não têm pacote pronto para ele no Mac com chip Apple.

@@ -5,15 +5,17 @@
 Um estúdio de vídeo que você usa conversando. Você diz o que quer, em português
 normal, e ele monta o projeto dentro do CapCut do seu Mac.
 
-**Nunca usou algo assim? Vá direto para [COMECE-AQUI.md](COMECE-AQUI.md).**
-É o passo a passo sem termo técnico.
+**Nunca usou algo assim? Vá direto para [COMECE-AQUI.md](COMECE-AQUI.md),**
+ou abra o guia ilustrado em **[claude-capcut-studio.vercel.app](https://claude-capcut-studio.vercel.app)**.
+É o passo a passo sem termo técnico, com os links de download do CapCut Desktop
+e do Claude Code.
 
 ---
 
 ## Instalar
 
 ```bash
-git clone --recurse-submodules <endereço deste repositório> ~/claude-capcut-studio
+git clone --recurse-submodules https://github.com/Benranha/claude-capcut-studio ~/claude-capcut-studio
 cd ~/claude-capcut-studio && ./instalar.sh
 ```
 

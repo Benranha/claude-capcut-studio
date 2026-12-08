@@ -5,6 +5,9 @@ português normal, e ele monta o vídeo dentro do CapCut do seu computador.
 
 Não precisa saber programar. Precisa saber copiar, colar e apertar Enter.
 
+Prefere ver com botão de copiar em cada comando? O mesmo passo a passo está em
+**https://claude-capcut-studio.vercel.app**
+
 ---
 
 ## O que ele faz
@@ -33,10 +36,8 @@ os comandos.
 ### Passo 2: cole este comando e dê Enter
 
 ```
-git clone --recurse-submodules https://github.com/SEU-USUARIO/claude-capcut-studio ~/claude-capcut-studio
+git clone --recurse-submodules https://github.com/Benranha/claude-capcut-studio ~/claude-capcut-studio
 ```
-
-Troque `SEU-USUARIO` pelo endereço de onde você baixou.
 
 ### Passo 3: cole este e dê Enter
 
