@@ -53,4 +53,6 @@ Verificado neste Mac em 06/12/2026: macOS 27.0, Apple Silicon, 16 GB, CapCut Des
 - MPS não carrega FP8: só GGUF ou fp16/bf16. Só o TI2V-5B é realista em 16 GB.
 - Lento. Meça no primeiro teste antes de prometer qualquer prazo.
 - Precisa de uns 15 GB livres para modelo, encoder, VAE e ComfyUI. Rode `node scripts/wan-doctor.mjs`.
-- Ainda não foi testado de ponta a ponta neste Mac: os scripts foram testados contra um servidor falso, e a geração real depende de instalar o ComfyUI.
+- **Provado neste Mac em 10/12/2026** (M1, 16 GB, ComfyUI 0.48, torch 2.15 com MPS): `templates/wan-ti2v-5b-gguf-api.json` com TI2V-5B Q4_K_M e umt5 Q4_K_M, 384x672, 25 quadros (1 s a 24 fps), 20 passos. Levou 21 min no total: 16 min de amostragem (40 a 52 s por passo, mais lento com pouca RAM livre) e o resto carregando modelos e decodificando. Feche navegador e apps pesados antes.
+- O resultado saiu nítido o bastante para conferir movimento, mas com verde saturado demais, quase neon. Ainda não se sabe se é do Q4, da resolução baixa ou do cfg 5.
+- Pela conta, uma cena de 5 s em 704x1280 levaria horas neste Mac. Para cena de verdade, considere o `--servidor` apontando para um ComfyUI com GPU.
