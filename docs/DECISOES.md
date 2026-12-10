@@ -111,3 +111,15 @@ O usuário escolheu a música e a colocou no CapCut. Ao abrir o projeto com `cap
 **Medição que mudou a recomendação:** a narração ocupa 57,47 s dos 60,1 s, 95,6% do tempo, e os únicos trechos sem voz são seis buracos de menos de meio segundo nas trocas de cena. Ducking existe para trechos longos de música sozinha. Aqui ele só produziria bombeamento em intervalos de 0,4 s. A decisão foi volume constante.
 
 O usuário então exportou a música para `~/Movies/CapCut/1207.MP3`. A transcrição confirmou que é instrumental puro: o Whisper só devolveu alucinações típicas de faixa sem fala. A trilha entrou por `add_background_music` com `duck_under` nulo, volume 0,15, fade in de 1 s e fade out de 2,5 s, salva como `TNC Short Einstein 60s completo`.
+
+## 10/12/2026: nuvem provada com vídeo real, e Whisper continua na legenda final
+
+Login OAuth da conta CapCut feito por `/mcp`. O Short do Einstein completo (`.mov`, 60,1 s, 20 MB) subiu pelo `capcut-upload.mjs` e voltou com `vid` público. A legenda automática da CapCut (`auto_caption_submit`, pt-BR) respondeu em segundos com 28 falas cobrindo o vídeo inteiro, sem pedido de crédito ou assinatura.
+
+Comparada com o Whisper local da mesma narração:
+
+- A CapCut ouviu "Ohio State University" como "ao raio State University". O Whisper acertou.
+- A CapCut escreve números por extenso ("quinze por cento", "e igual a m c ao quadrado"). O Whisper devolve "15%".
+- A CapCut não põe pontuação nem maiúscula.
+
+**Decisão:** a legenda final dos vídeos do canal continua saindo do Whisper local, conferido à mão. A legenda da CapCut serve para conferência rápida, ou para quem não instalou o Whisper. Nos dois casos, o transcript é revisado antes de entrar no vídeo.
