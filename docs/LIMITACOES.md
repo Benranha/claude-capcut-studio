@@ -46,3 +46,11 @@ Verificado neste Mac em 06/12/2026: macOS 27.0, Apple Silicon, 16 GB, CapCut Des
 - **CapCut 9.9.0 aceita o template de 6.5.0 do kit,** provado em 06/12/2026: ele abre o projeto, migra a versão interna para 195.0.0, acrescenta as chaves que faltavam e cria a pasta `Timelines/`, preservando faixas, clipes, keyframes e texto. Detalhes em `docs/DECISOES.md`.
 - **A miniatura do projeto fica preta** na lista do CapCut, porque o kit não gera `draft_cover.jpg`.
 - 16 GB de RAM: não transcreva com o CapCut e um navegador pesado abertos.
+
+## Wan 2.2 (studio-wan)
+
+- Não é suportado oficialmente no Mac. O README do Wan pede NVIDIA com cerca de 24 GB e não cita Mac. O caminho usado aqui é ComfyUI com PyTorch MPS e modelo GGUF, que é da comunidade.
+- MPS não carrega FP8: só GGUF ou fp16/bf16. Só o TI2V-5B é realista em 16 GB.
+- Lento. Meça no primeiro teste antes de prometer qualquer prazo.
+- Precisa de uns 15 GB livres para modelo, encoder, VAE e ComfyUI. Rode `node scripts/wan-doctor.mjs`.
+- Ainda não foi testado de ponta a ponta neste Mac: os scripts foram testados contra um servidor falso, e a geração real depende de instalar o ComfyUI.

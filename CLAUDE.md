@@ -47,7 +47,7 @@ Nunca diga que revisou um vídeo sem ter olhado quadros com `capcut_view_frames`
 
 1. `studio-plan`: objetivo, público, formato, cenas, duração, plano de edição.
 2. `studio-research`: templates, materiais e geração na nuvem, se o usuário quiser.
-3. `studio-create`: cria as cenas que não existem, no HyperFrames, local e de graça.
+3. `studio-create`: cria as cenas que não existem, no HyperFrames, local e de graça. Cena fotorrealista, só se o usuário pedir, por `studio-wan` (lento e experimental no Mac).
 4. `studio-ingest`: baixa o que veio da nuvem e registra no manifest.
 5. `studio-edit`: monta o projeto local.
 6. `studio-review`: confere arquivos, duração, sincronia, proporção e quadros. Gera relatório.

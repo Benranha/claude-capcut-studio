@@ -16,7 +16,7 @@ Tudo aqui é local e gratuito. Nada sobe para a nuvem e nenhum crédito é gasto
 | Texto, explicação, passo a passo, abertura, cartela, gráfico, números | **HyperFrames**: cena escrita em HTML com GSAP e renderizada em MP4 | grátis, local |
 | Contador animado ou barra de progresso simples | `video_mograph_count` e `video_mograph_progress` do mcp-video | grátis, local |
 | Animação que o HTML não dá conta, controlada por código | **Revideo** pelo mcp-video (`revideo_render_job`) | grátis, local |
-| Cena fotorrealista, pessoa, lugar, câmera real | **Não dá para desenhar.** Use filmagem do usuário, ou o Google Flow que ele já usa | fora do estúdio |
+| Cena fotorrealista, pessoa, lugar, câmera real | **Não dá para desenhar.** Filmagem do usuário, o Google Flow que ele já usa, ou o Wan 2.2 local pela skill `studio-wan` (lento, experimental, confira antes se o Mac aguenta) | fora do estúdio, ou grátis e local |
 | Narração de rascunho, para sentir o ritmo antes de gravar | ElevenLabs | créditos, pedir autorização |
 
 **Regra do canal Toda a Natureza Canta:** o Benjamim é o narrador. Voz sintetizada serve só como trilha temporária para testar o tempo da cena. Nunca entregue um vídeo com voz de IA como se fosse a narração final, e diga sempre que é provisória.
