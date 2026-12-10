@@ -55,6 +55,16 @@ Dentro do estúdio o mcp-video também já está ligado ao mesmo HyperFrames, en
 - **O primeiro quadro conta.** Animação que começa em opacidade zero deixa o quadro inicial vazio. Em Short, esse quadro é a miniatura no player. Comece com o essencial já composto e deixe o movimento para o que muda.
 - **A duração da cena sai da narração, não do palpite.** Se o vídeo é falado, gere ou grave o áudio primeiro, meça com `ffprobe` e só então defina `data-duration`, com uns 0,4 segundo de folga. Num teste real a narração somou 57,4 segundos contra 45 de cenas planejadas: esticar as cenas preserva o roteiro aprovado, cortar o roteiro não. Depois de esticar, reposicione os momentos de tela para caírem junto com a frase correspondente.
 
+### Personagem do canal
+
+Para cena com o estudante do Toda a Natureza Canta, não desenhe de novo nem gere no Wan. Use a biblioteca em `personagens/estudante/`:
+
+```
+node scripts/personagem-cena.mjs --dir work/<slug> --gestos acenar,pensar,apontar,lupa --texto "..."
+```
+
+Ela escreve o `source/index.html` com o boneco articulado e os gestos em sequência. Depois siga o fluxo normal (check, snapshot, render). Gestos, durações e como criar um novo estão em `personagens/estudante/README.md`.
+
 ### Identidade visual
 
 Nunca invente paleta quando já existe material. Extraia do próprio vídeo do cliente ou do canal:
