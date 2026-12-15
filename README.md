@@ -12,6 +12,16 @@ e do Claude Code.
 
 ---
 
+## Skill grátis: roteiro de Short
+
+Não tem Claude Code? A skill `roteiro-de-short` funciona no claude.ai, inclusive no plano grátis.
+Ela transforma um tema num roteiro de Short, Reels ou TikTok: gancho, cenas, o que aparece na tela e legenda do post.
+
+1. Baixe [`skills-gratis/roteiro-de-short.zip`](skills-gratis/roteiro-de-short.zip).
+2. No Claude, ligue **Execução de código e criação de arquivos** em Configurações › Capacidades.
+3. Envie o ZIP na área de skills do Claude.
+4. Peça: "faz um roteiro de Short sobre ...".
+
 ## Instalar
 
 ```bash
