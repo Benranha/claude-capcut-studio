@@ -390,6 +390,56 @@
       "adicionado": "2026-12-16"
     },
     {
+      "id": "espirro-homem",
+      "categoria": "vozes",
+      "tags": [
+        "espirro",
+        "atchim",
+        "nariz",
+        "comedia"
+      ],
+      "arquivo": "arquivos/vozes/espirro-homem.mp3",
+      "duracao_s": 3.21,
+      "lufs": -14.7,
+      "pico_dbtp": -2.3,
+      "titulo_original": "Man Sneezing Sneeze",
+      "autor": "deleted_user_7146007",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/deleted_user_7146007/sounds/383785",
+      "openverse_id": "694a7201-8c91-400b-9af3-1844973fa44c",
+      "nota": 4,
+      "obs": "espirro forte entre 1,0 e 1,7 s; abaixe o tom (asetrate 0,8) para monstro",
+      "usado_em": [],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "fungada-homem",
+      "categoria": "vozes",
+      "tags": [
+        "fungada",
+        "cheirar",
+        "nariz",
+        "sniff"
+      ],
+      "arquivo": "arquivos/vozes/fungada-homem.mp3",
+      "duracao_s": 0.92,
+      "lufs": -36.6,
+      "pico_dbtp": -24.6,
+      "titulo_original": "Male Sniff",
+      "autor": "aldenroth2",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/aldenroth2/sounds/272031",
+      "openverse_id": "d1b0c9ff-6f8d-4f83-acc8-0bb8d6c5dd11",
+      "nota": 3,
+      "obs": "fungada de 0,9 s; volume baixo, suba uns 10 dB",
+      "usado_em": [],
+      "adicionado": "2026-12-16"
+    },
+    {
       "id": "risada-homem-ha-ha",
       "categoria": "vozes",
       "tags": [
@@ -442,6 +492,21 @@
       "openverse_id": "b10c352c-9645-4400-9b56-519c8c5192b7",
       "titulo": "Male Laughter.wav",
       "motivo": "fundo com ruído; risada-homem-ha-ha é mais limpa"
+    },
+    {
+      "openverse_id": "f72f6ffa-9430-44af-bb9b-9762115f4931",
+      "titulo": "Sneeze 02.aiff",
+      "motivo": "estoura: pico de +2,8 dB"
+    },
+    {
+      "openverse_id": "980ccaf1-17e3-4cf7-9c40-6fd4150ba079",
+      "titulo": "Estornudo Peludito.wav",
+      "motivo": "quase todo zumbido grave, o espirro é só no final"
+    },
+    {
+      "openverse_id": "34d1da17-e593-461a-bcb9-053533520c1a",
+      "titulo": "Dog sniff 2",
+      "motivo": "muito baixo e com chiado"
     }
   ]
 }
