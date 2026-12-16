@@ -22,6 +22,8 @@ A narração é do Benjamim. Voz sintetizada só como trilha de rascunho, sempre
 
 A ponte da nuvem para o local é só por arquivo: mídia gerada é baixada para `media/gerados/` e registrada no manifest; legendas da nuvem viram SRT. Música da biblioteca da CapCut não cruza a ponte, porque não pode ser baixada. No fluxo local use arquivos de áudio do usuário.
 
+Efeitos sonoros: antes de gerar som com crédito, procure no banco do estúdio (`node scripts/sons.mjs listar <termo>`) e na Openverse (`buscar`). Som bom que entrar num vídeo vai para o banco com nota; veja `sons/LEIA-ME.md`.
+
 Transcrição padrão: Whisper local do kit. A da nuvem só se o usuário pedir.
 
 ## Antes de qualquer escrita no CapCut

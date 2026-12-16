@@ -1,0 +1,447 @@
+{
+  "versao": 1,
+  "sons": [
+    {
+      "id": "ambiente-noite-castelo-tochas",
+      "categoria": "ambiente",
+      "tags": [
+        "ambiente",
+        "noite",
+        "castelo",
+        "tocha",
+        "vento",
+        "grilos",
+        "medieval"
+      ],
+      "arquivo": "arquivos/ambiente/ambiente-noite-castelo-tochas.mp3",
+      "duracao_s": 25,
+      "lufs": -39.4,
+      "pico_dbtp": -25.6,
+      "titulo_original": "ambiente-noite-castelo-tochas",
+      "autor": null,
+      "licenca": "ElevenLabs, gerado pelo estúdio (uso comercial depende do plano da conta)",
+      "credito_obrigatorio": false,
+      "fonte": "elevenlabs",
+      "pagina": null,
+      "openverse_id": null,
+      "nota": 4,
+      "obs": "25 s de fundo noturno: vento, tochas e grilos",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "espada-brilho-shing",
+      "categoria": "impacto",
+      "tags": [
+        "espada",
+        "brilho",
+        "metal",
+        "magico",
+        "vitoria"
+      ],
+      "arquivo": "arquivos/impacto/espada-brilho-shing.mp3",
+      "duracao_s": 3,
+      "lufs": -11.9,
+      "pico_dbtp": -1.2,
+      "titulo_original": "espada-brilho-shing",
+      "autor": null,
+      "licenca": "ElevenLabs, gerado pelo estúdio (uso comercial depende do plano da conta)",
+      "credito_obrigatorio": false,
+      "fonte": "elevenlabs",
+      "pagina": null,
+      "openverse_id": null,
+      "nota": 4,
+      "obs": "shing metálico com brilho mágico, 1,5 s",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "machado-quebra-pedra",
+      "categoria": "impacto",
+      "tags": [
+        "machado",
+        "pedra",
+        "quebrar",
+        "impacto",
+        "detritos"
+      ],
+      "arquivo": "arquivos/impacto/machado-quebra-pedra.mp3",
+      "duracao_s": 4,
+      "lufs": -21.3,
+      "pico_dbtp": -1.7,
+      "titulo_original": "machado-quebra-pedra",
+      "autor": null,
+      "licenca": "ElevenLabs, gerado pelo estúdio (uso comercial depende do plano da conta)",
+      "credito_obrigatorio": false,
+      "fonte": "elevenlabs",
+      "pagina": null,
+      "openverse_id": null,
+      "nota": 4,
+      "obs": "golpe com rachadura; começa no zero",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "whoosh-golpe",
+      "categoria": "impacto",
+      "tags": [
+        "whoosh",
+        "golpe",
+        "machado",
+        "espada",
+        "swing",
+        "transicao"
+      ],
+      "arquivo": "arquivos/impacto/whoosh-golpe.mp3",
+      "duracao_s": 0.52,
+      "lufs": -19,
+      "pico_dbtp": -0.3,
+      "titulo_original": "13th Whoosh Swing Sound",
+      "autor": "qubodup",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/qubodup/sounds/60000",
+      "openverse_id": "416a411f-c8e5-4279-a985-466c19f21794",
+      "nota": 4,
+      "obs": "swing curto de 0,5 s; serve para golpe e para transicao rapida",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "rosnado-caverna",
+      "categoria": "monstros",
+      "tags": [
+        "rosnado",
+        "caverna",
+        "monstro",
+        "tensao",
+        "eco"
+      ],
+      "arquivo": "arquivos/monstros/rosnado-caverna.mp3",
+      "duracao_s": 6,
+      "lufs": -24.2,
+      "pico_dbtp": -13,
+      "titulo_original": "rosnado-caverna",
+      "autor": null,
+      "licenca": "ElevenLabs, gerado pelo estúdio (uso comercial depende do plano da conta)",
+      "credito_obrigatorio": false,
+      "fonte": "elevenlabs",
+      "pagina": null,
+      "openverse_id": null,
+      "nota": 4,
+      "obs": "rosnado com eco de caverna, entre 0,4 e 3,7 s",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "rosnado-grave-continuo",
+      "categoria": "monstros",
+      "tags": [
+        "rosnado",
+        "grave",
+        "monstro",
+        "tensao",
+        "caverna"
+      ],
+      "arquivo": "arquivos/monstros/rosnado-grave-continuo.mp3",
+      "duracao_s": 4.01,
+      "lufs": -17.6,
+      "pico_dbtp": -0.3,
+      "titulo_original": "dragon roar upset.aiff",
+      "autor": "bevibeldesign",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/bevibeldesign/sounds/315807",
+      "openverse_id": "5650bafd-fd43-4946-873b-fb71968a7f06",
+      "nota": 3,
+      "obs": "rosnado grave e continuo de 4 s, bom de fundo para tensao",
+      "usado_em": [],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "rugido-dragao-2",
+      "categoria": "monstros",
+      "tags": [
+        "rugido",
+        "dragao",
+        "monstro"
+      ],
+      "arquivo": "arquivos/monstros/rugido-dragao-2.mp3",
+      "duracao_s": 5.78,
+      "lufs": -15.5,
+      "pico_dbtp": -0.3,
+      "titulo_original": "Dragon roar 1.wav",
+      "autor": "AMWD_Mortsel-Edegem-Kontich",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/AMWD_Mortsel-Edegem-Kontich/sounds/651817",
+      "openverse_id": "ca28d595-c064-4e65-bf62-ba080429e6af",
+      "nota": 3,
+      "obs": "alternativa mais leve que o rugido-dragao-forte, cauda longa",
+      "usado_em": [],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "rugido-dragao-forte",
+      "categoria": "monstros",
+      "tags": [
+        "rugido",
+        "dragao",
+        "monstro",
+        "susto"
+      ],
+      "arquivo": "arquivos/monstros/rugido-dragao-forte.mp3",
+      "duracao_s": 7.14,
+      "lufs": -11.2,
+      "pico_dbtp": -4.5,
+      "titulo_original": "Dragon Roar",
+      "autor": "frasbr",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/frasbr/sounds/145729",
+      "openverse_id": "f5e4a537-30c4-4aba-830b-1e080f7efbf8",
+      "nota": 5,
+      "obs": "rugido de cerca de 1,5 s que começa em 0,6 s; espectro cheio e sem distorção",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "passo-cavaleiro-cota-1",
+      "categoria": "passos",
+      "tags": [
+        "passo",
+        "armadura",
+        "cota-de-malha",
+        "cavaleiro",
+        "medieval"
+      ],
+      "arquivo": "arquivos/passos/passo-cavaleiro-cota-1.mp3",
+      "duracao_s": 0.5,
+      "lufs": -22.9,
+      "pico_dbtp": -0.1,
+      "titulo_original": "Knight Left Footstep on Gravel 2 (With Chainmail)",
+      "autor": "Ali_6868",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/Ali_6868/sounds/384881",
+      "openverse_id": "dceafb13-1fda-4120-a27a-ef1714ba56ff",
+      "nota": 4,
+      "obs": "passo com tilintar de cota de malha; alterne com os outros passo-cavaleiro",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "passo-cavaleiro-cota-2",
+      "categoria": "passos",
+      "tags": [
+        "passo",
+        "armadura",
+        "cota-de-malha",
+        "cavaleiro",
+        "medieval"
+      ],
+      "arquivo": "arquivos/passos/passo-cavaleiro-cota-2.mp3",
+      "duracao_s": 0.51,
+      "lufs": -22.6,
+      "pico_dbtp": -5.5,
+      "titulo_original": "Knight Right Footstep on Gravel 5 (With Chainmail)",
+      "autor": "Ali_6868",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/Ali_6868/sounds/384890",
+      "openverse_id": "c5ded509-7d4e-412c-9851-f2f942b158d9",
+      "nota": 4,
+      "obs": "par do passo-cavaleiro-cota-1",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "passo-cavaleiro-cota-3",
+      "categoria": "passos",
+      "tags": [
+        "passo",
+        "armadura",
+        "cota-de-malha",
+        "cavaleiro",
+        "medieval"
+      ],
+      "arquivo": "arquivos/passos/passo-cavaleiro-cota-3.mp3",
+      "duracao_s": 0.5,
+      "lufs": -23.6,
+      "pico_dbtp": -4.8,
+      "titulo_original": "Knight Right Footstep on Gravel 1 (With Chainmail)",
+      "autor": "Ali_6868",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/Ali_6868/sounds/384887",
+      "openverse_id": "312b40d5-12a6-4a27-87bd-c668b31bcf7e",
+      "nota": 4,
+      "obs": "mesma série, outra pisada",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "passo-cavaleiro-cota-4",
+      "categoria": "passos",
+      "tags": [
+        "passo",
+        "armadura",
+        "cota-de-malha",
+        "cavaleiro",
+        "medieval"
+      ],
+      "arquivo": "arquivos/passos/passo-cavaleiro-cota-4.mp3",
+      "duracao_s": 0.5,
+      "lufs": -24.7,
+      "pico_dbtp": -6.2,
+      "titulo_original": "Knight Right Footstep on Gravel 2 (With Chainmail)",
+      "autor": "Ali_6868",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/Ali_6868/sounds/384886",
+      "openverse_id": "4cae3539-c9f6-44cc-9e00-46292f7bd0fa",
+      "nota": 4,
+      "obs": "mesma série, um pouco mais baixo",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "passos-bota-cascalho",
+      "categoria": "passos",
+      "tags": [
+        "passo",
+        "bota",
+        "pesado",
+        "cascalho",
+        "caminhada"
+      ],
+      "arquivo": "arquivos/passos/passos-bota-cascalho.mp3",
+      "duracao_s": 2.73,
+      "lufs": -27.6,
+      "pico_dbtp": -4,
+      "titulo_original": "Hiking Boot Footsteps on Gravel",
+      "autor": "Fission9",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/Fission9/sounds/521588",
+      "openverse_id": "58e4c675-557b-4ff6-8260-d7f728f8e4d8",
+      "nota": 4,
+      "obs": "4 pisadas limpas com silencio entre elas, bom para personagem pesado; volume baixo, suba uns 4 dB",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "esforco-puxando-espada",
+      "categoria": "vozes",
+      "tags": [
+        "esforco",
+        "gemido",
+        "espada",
+        "pedra",
+        "metal"
+      ],
+      "arquivo": "arquivos/vozes/esforco-puxando-espada.mp3",
+      "duracao_s": 6,
+      "lufs": -27.6,
+      "pico_dbtp": -9.6,
+      "titulo_original": "esforco-puxando-espada",
+      "autor": null,
+      "licenca": "ElevenLabs, gerado pelo estúdio (uso comercial depende do plano da conta)",
+      "credito_obrigatorio": false,
+      "fonte": "elevenlabs",
+      "pagina": null,
+      "openverse_id": null,
+      "nota": 4,
+      "obs": "homem fazendo força e metal raspando na pedra; som entre 0,7 e 5,1 s",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    },
+    {
+      "id": "risada-homem-ha-ha",
+      "categoria": "vozes",
+      "tags": [
+        "risada",
+        "homem",
+        "deboche",
+        "ha-ha"
+      ],
+      "arquivo": "arquivos/vozes/risada-homem-ha-ha.mp3",
+      "duracao_s": 3.42,
+      "lufs": -29.5,
+      "pico_dbtp": -9,
+      "titulo_original": "Man Laugh",
+      "autor": "NinjaSharkStudios",
+      "licenca": "cc0 1.0",
+      "credito_obrigatorio": false,
+      "fonte": "freesound",
+      "pagina": "https://freesound.org/people/NinjaSharkStudios/sounds/649082",
+      "openverse_id": "07e41743-0230-41a9-ab15-ed935c558d4a",
+      "nota": 4,
+      "obs": "risada curta em rajadas, fundo limpo; volume baixo, suba uns 6 dB",
+      "usado_em": [
+        "A Espada na Pedra (16/12/2026)"
+      ],
+      "adicionado": "2026-12-16"
+    }
+  ],
+  "descartados": [
+    {
+      "openverse_id": "437c6fea-56cb-47f2-9bd0-bd92455e44c7",
+      "titulo": "Dragon Roar (tambascot)",
+      "motivo": "estoura: pico acima de 0 dB, som saturado"
+    },
+    {
+      "openverse_id": "a46fb2c5-84b3-43a1-9d4a-37cbd3a03a7b",
+      "titulo": "Dragon Roar (Herkules92)",
+      "motivo": "fraco e arrastado, sem ataque"
+    },
+    {
+      "openverse_id": "ef0a9397-9184-4d88-897c-2bd6c6553c15",
+      "titulo": "gloss stomp sub firm",
+      "motivo": "é um grave sintético contínuo, não uma pisada"
+    },
+    {
+      "openverse_id": "e91fee6d-fb88-4f1a-8c25-5fddb8ea2343",
+      "titulo": "Footsteps Stone (Wdomino)",
+      "motivo": "muito baixo (-39 LUFS) e com chiado de fundo; vale para a série toda"
+    },
+    {
+      "openverse_id": "b10c352c-9645-4400-9b56-519c8c5192b7",
+      "titulo": "Male Laughter.wav",
+      "motivo": "fundo com ruído; risada-homem-ha-ha é mais limpa"
+    }
+  ]
+}
