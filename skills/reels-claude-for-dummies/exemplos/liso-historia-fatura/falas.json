@@ -1,0 +1,13 @@
+{
+ "resto-da-fatura": [
+  "Pagar o mínimo da fatura não é desconto. É empréstimo.",
+  "A fatura do Natal chegou. Você paga o mínimo, respira aliviado, e o resto vai morar na sua casa.",
+  "Só que o resto come juros, e todo mês ele acorda maior. E se existisse uma oficina que abre a fatura antes de você pagar?",
+  "Você cobre o nome e o número do cartão, tira foto da fatura, e entrega para o Claude.",
+  "Ele abre três gavetas. Na primeira, o total: pagou tudo, o resto nem nasce. Na segunda, o mínimo: o que faltar vira dívida com juros. Na terceira, o parcelamento: também tem juros, então olha quanto dá no fim.",
+  "E qual sai mais barato? Manda a foto e pede: compara as opções desta fatura, me mostra quanto eu pago no fim em cada uma, e o que eu pergunto para o banco.",
+  "Só que o Claude pode errar a conta. Antes de escolher, confere o valor final no aplicativo do banco.",
+  "No mês seguinte, você abre a porta, e o resto está de mala pronta. Acabou a comida dele.",
+  "Manda para quem só paga o mínimo."
+ ]
+}
