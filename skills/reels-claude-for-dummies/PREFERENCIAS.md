@@ -34,6 +34,7 @@ Arquivo vivo. Regra nova substitui a antiga. As instruções de como atualizar e
 
 ## Capa
 
+- No 3D Premium a capa é preta e branca e sem moldura (`PB.md`). O resto desta lista vale igual.
 - Todo Reel tem **capa planejada**, feita à parte. Nunca um quadro solto do vídeo.
 - Uma pergunta ou frase de até 7 palavras, enorme, em três linhas, com a moldura na última. É o gancho, sem entregar a resposta.
 - Um objeto só, grande, que mostra o assunto. Em Reel 3D, a cena vem do próprio motor.
@@ -47,7 +48,7 @@ Arquivo vivo. Regra nova substitui a antiga. As instruções de como atualizar e
 
 - **Normal:** o mais simples, de texto e cartões.
 - **3D:** o 3D liso, do robozinho de brinquedo.
-- **3D Premium:** o preto e branco com objeto real, do vídeo do Mini Revólver.
+- **3D Premium:** o preto e branco com um objeto grande por cena, filmado (Mini Revólver) ou modelado em 3D (Claude Duet).
 
 Pode dizer em uma linha qual você sugere para cada um e por quê, mas quem escolhe é ele. Se ele já disse o tipo de um Reel no pedido, não pergunte de novo desse. Num lote, dá para misturar. Cena desenhada e motion design continuam existindo, mas só entram quando ele pedir pelo nome.
 
@@ -57,9 +58,9 @@ Pode dizer em uma linha qual você sugere para cada um e por quê, mas quem esco
 | Cena desenhada em 3D (lápis e aquarela, robozinho) | explicar uma ideia ou como algo funciona | skill `cenas-desenhadas` (no Modal: uns 4 min, US$ 0,11) |
 | **3D** (3D liso: robozinho de brinquedo, câmera que corre) | novidade, ferramenta grátis, passo a passo, tema de data; é o mais usado desde 24/12 | `LISO.md` e `gerador/liso/` (no Modal: US$ 0,03 a 0,07) |
 | Motion design (título palavra a palavra, moldura, um objeto vira a próxima cena) | lista de dicas, passo a passo, explicar conceito | `MOTION.md`, `gerar-motion.mjs` e `nuvem-motion.py` |
-| **3D Premium** (preto e branco: objeto real recortado, duas linhas de texto, fundo escuro e claro alternando) | mostrar um objeto ou produto de verdade, propaganda, comparação | `PB.md` e `exemplos/pb-mini-revolver/` |
+| **3D Premium** (preto e branco: um objeto grande, duas linhas de texto, fundo escuro e claro alternando) | produto de verdade, propaganda, comparação; aplicativo ou história curta contada com objetos | `PB.md`; filmado: `exemplos/pb-mini-revolver/`; modelado: `exemplos/pb-claude-duet/` (no Modal: uns US$ 0,90 por 35 s) |
 
-A fórmula do gancho, a voz e a duração valem para todos. Estilos em 3D, desenho e motion saem no Modal, nunca no Mac: diga o custo e espere o ok antes do vídeo inteiro.
+A fórmula do gancho, a voz e a duração valem para todos. Estilos em 3D, desenho e motion saem no Modal, nunca no Mac: diga o custo e espere o ok antes do vídeo inteiro. Mudança que passe do valor aprovado: diga o custo a mais antes de gerar.
 
 ## Temas
 
@@ -96,3 +97,4 @@ A fórmula do gancho, a voz e a duração valem para todos. Estilos em 3D, desen
 - 26/12/2026: mandou os seis roteiros ajustados, com prova real no começo e final de salvar ou mandar. Virou a regra da série em Temas.
 - 27/12/2026: "Eu quero um vídeo completo, baseado nesse modelo", com um Reel de referência em preto e branco, e depois "Adiciona esse modelo na skill de vídeos para instagram". Criado `PB.md`, como mais um estilo; o texto dele é exceção à regra da moldura.
 - 27/12/2026: "toda vez que eu for pedir para fazer qualquer tipo de reel, ele pergunta qual vai ser cada tipo de cada reel". Os tipos da pergunta: Normal, 3D e 3D Premium (o novo, do Mini Revólver). Substitui a regra de só sugerir um estilo.
+- 27/12/2026: "quero fazer o do duet no 3d premium", "coloca o do claude e o do claude duet no video mesmo" e "atualiza a skill com o que aprendemos no 3d premium". O `PB.md` ganhou o jeito modelado em Blender, a regra das logos e do nome grande, e o exemplo `pb-claude-duet`.
