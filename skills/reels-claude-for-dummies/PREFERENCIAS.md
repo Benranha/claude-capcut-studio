@@ -28,7 +28,8 @@ Arquivo vivo. Regra nova substitui a antiga. As instruções de como atualizar e
 - Se faltar crédito, avise e pergunte. Não troque de voz por conta própria.
 - Português simples, para quem não sabe nada de tecnologia, do jeito que se fala.
 - Sem travessão. Sem frase genérica de IA.
-- **Texto na tela, em todo estilo menos a cena desenhada:** a fala aparece grande no alto, palavra por palavra, com a já dita em cinza e **moldura quadrada na palavra-chave**. Sem título parado e sem caixa preta. Uma ou duas molduras por fala. Nos cartões, é o campo `chaves` do `cenas.mjs`.
+- **Texto na tela, em todo estilo menos a cena desenhada e o 3D Premium:** a fala aparece grande no alto, palavra por palavra, com a já dita em cinza e **moldura quadrada na palavra-chave**. Sem título parado e sem caixa preta. Uma ou duas molduras por fala. Nos cartões, é o campo `chaves` do `cenas.mjs`.
+- **No 3D Premium (preto e branco),** o texto são duas linhas centralizadas embaixo do objeto, fina em cima e negrito embaixo, sem moldura (`PB.md`).
 - Dizer o que funciona no plano grátis, só quando confirmado. Fonte na tela ou na legenda quando houver dado.
 
 ## Capa
@@ -42,14 +43,21 @@ Arquivo vivo. Regra nova substitui a antiga. As instruções de como atualizar e
 
 ## Estilos do canal
 
-O canal tem mais de um visual, e a lista pode crescer. Se ele disser o estilo, use. Se não disser, sugira um em uma linha, com o motivo, antes de produzir. Num lote, dá para misturar.
+**Toda vez que ele pedir Reel, pergunte o tipo de cada um antes de produzir.** Vale para um Reel só e para lote: num lote, faça uma pergunta só, com um tipo por Reel. Os três tipos da pergunta:
+
+- **Normal:** o mais simples, de texto e cartões.
+- **3D:** o 3D liso, do robozinho de brinquedo.
+- **3D Premium:** o preto e branco com objeto real, do vídeo do Mini Revólver.
+
+Pode dizer em uma linha qual você sugere para cada um e por quê, mas quem escolhe é ele. Se ele já disse o tipo de um Reel no pedido, não pergunte de novo desse. Num lote, dá para misturar. Cena desenhada e motion design continuam existindo, mas só entram quando ele pedir pelo nome.
 
 | Estilo | Combina com | Como fazer |
 | --- | --- | --- |
-| Texto e cartões | novidade, aviso, lista, tela do Claude, vídeo com pressa | esta skill |
+| **Normal** (texto e cartões) | novidade, aviso, lista, tela do Claude, vídeo com pressa | esta skill |
 | Cena desenhada em 3D (lápis e aquarela, robozinho) | explicar uma ideia ou como algo funciona | skill `cenas-desenhadas` (no Modal: uns 4 min, US$ 0,11) |
-| 3D liso (robozinho de brinquedo, câmera que corre) | novidade, ferramenta grátis, passo a passo, tema de data; é o mais usado desde 24/12 | `LISO.md` e `gerador/liso/` (no Modal: US$ 0,03 a 0,07) |
+| **3D** (3D liso: robozinho de brinquedo, câmera que corre) | novidade, ferramenta grátis, passo a passo, tema de data; é o mais usado desde 24/12 | `LISO.md` e `gerador/liso/` (no Modal: US$ 0,03 a 0,07) |
 | Motion design (título palavra a palavra, moldura, um objeto vira a próxima cena) | lista de dicas, passo a passo, explicar conceito | `MOTION.md`, `gerar-motion.mjs` e `nuvem-motion.py` |
+| **3D Premium** (preto e branco: objeto real recortado, duas linhas de texto, fundo escuro e claro alternando) | mostrar um objeto ou produto de verdade, propaganda, comparação | `PB.md` e `exemplos/pb-mini-revolver/` |
 
 A fórmula do gancho, a voz e a duração valem para todos. Estilos em 3D, desenho e motion saem no Modal, nunca no Mac: diga o custo e espere o ok antes do vídeo inteiro.
 
@@ -86,3 +94,5 @@ A fórmula do gancho, a voz e a duração valem para todos. Estilos em 3D, desen
 - 25/12/2026: "tenta começar com uma frase de efeito que segure a pessoa". Abertura dos Reels em história.
 - 25/12/2026: "coisas que todo mundo amaria fazer, salva o vídeo mas não consegue, tipo o da Alexa e o da TV Detox". Virou prioridade em Temas, com pesquisa diária.
 - 26/12/2026: mandou os seis roteiros ajustados, com prova real no começo e final de salvar ou mandar. Virou a regra da série em Temas.
+- 27/12/2026: "Eu quero um vídeo completo, baseado nesse modelo", com um Reel de referência em preto e branco, e depois "Adiciona esse modelo na skill de vídeos para instagram". Criado `PB.md`, como mais um estilo; o texto dele é exceção à regra da moldura.
+- 27/12/2026: "toda vez que eu for pedir para fazer qualquer tipo de reel, ele pergunta qual vai ser cada tipo de cada reel". Os tipos da pergunta: Normal, 3D e 3D Premium (o novo, do Mini Revólver). Substitui a regra de só sugerir um estilo.

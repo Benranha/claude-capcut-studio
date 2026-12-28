@@ -24,10 +24,10 @@ Só mude regra por pedido dele ou número medido, nunca por gosto próprio. Comm
 
 ## Passo a passo
 
-`SKILL` é esta pasta: `~/claude-capcut-studio/skills/reels-claude-for-dummies`.
+`SKILL` é esta pasta: `~/claude-capcut-studio/skills/reels-claude-for-dummies`. Quando esta skill roda pela conta do Claude, fora do Mac, `SKILL` é a pasta de onde este arquivo foi carregado, e as mudanças pedidas por ele viram uma proposta de atualização da skill.
 
 1. **Tema e fatos.** Confira em página oficial tudo o que o vídeo afirma sobre o Claude (planos, limites, botões, datas). O que não foi confirmado não entra, ou é dito como dúvida ao Benjamim.
-2. **Estilo.** Escolha pela tabela "Estilos do canal" do `PREFERENCIAS.md`. Cena desenhada: siga a skill `cenas-desenhadas` a partir daqui. 3D liso: `LISO.md`. Motion: `MOTION.md`. Os passos abaixo são do estilo texto e cartões; roteiro, voz, capa e publicação valem para todos.
+2. **Tipo de cada Reel.** Antes de produzir, pergunte ao Benjamim o tipo de cada Reel: **Normal**, **3D** ou **3D Premium** (regra em "Estilos do canal" do `PREFERENCIAS.md`). Normal: os passos abaixo. 3D: `LISO.md`. 3D Premium: `PB.md`. Só se ele pedir pelo nome: cena desenhada (skill `cenas-desenhadas`) e motion (`MOTION.md`). Os passos abaixo são do tipo Normal (texto e cartões); roteiro, voz, capa e publicação valem para todos.
 3. **Roteiro.** Siga a fórmula do `PREFERENCIAS.md`. Se o tema tem situação e personagem, escreva em história, pelo `HISTORIA.md`. Se ele trouxe roteiro pronto, use as falas dele.
 4. **Pasta do lote.** `cp -R SKILL/exemplos/cartoes-com-moldura ~/fila-tarefas/<lote>` e reescreva `falas.json` e `cenas.mjs`. Para novidade ou aviso, parta de `exemplos/novidade-do-claude`. A chave de cada vídeo (o slug) é igual nos dois arquivos e vira o nome do MP4.
 5. **Narrar** com a voz "minha voz2OG" (ElevenLabs, Eleven v4; código em `PUBLICAR.md`). Confira os créditos, gere o texto inteiro do vídeo de uma vez e baixe como `<slug>.mp3` na pasta do lote. Depois rode `uvx --with faster-whisper --with numpy python SKILL/gerador/narrar_eleven.py <slug> [velocidade]`: ele corta uma fala por cena e grava `tempos.json`. O `narrar.py` (Antonio) serve só de rascunho grátis para medir a duração, e nunca vai no vídeo final.
