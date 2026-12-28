@@ -124,8 +124,10 @@ Refaça só os trechos: gere os quadros com `--quadros` e rode `python3 emenda.p
 ## Som
 
 - Base discreta: pad grave e bumbo suave a 100 bpm.
-- Sopro em cada troca de cena, tique por palavra, impacto na troca de palavra, clique no botão.
-- Abaixe a trilha pela metade enquanto a voz fala.
+- **Todo objeto que se mexe tem o seu som**, no instante do movimento: ponteiro faz tique, envelope faz papel, cadeado faz trinco, celular vibra, botão clica. Só sopro e pad não bastam: o Benjamim sentiu falta no Duet.
+- Liste os movimentos de cada cena no `cena.py` e faça um `ev(...)` para cada um. `exemplos/pb-claude-duet/som.py` traz os sons prontos (relógio, campainha, papel, vibração, aviso, encaixe, trinco, baque, toque, envio) e roda no Mac sem custo.
+- Sopro baixo em cada troca de cena, preso ao começo real da cena (`INI`). Confira o número da palavra: no Duet, a primeira versão saiu com sopros até 1,4 s antes da troca.
+- Base e efeitos em faixas separadas. A base abaixa bastante com a voz; os efeitos abaixam só um pouco e ficam 5 a 10 dB abaixo dela.
 - Vale a regra do `MOTION.md`: sem efeito é melhor que efeito feio. Prefira o banco do estúdio (`sons/`).
 
 ## Conferência antes de entregar
@@ -136,6 +138,7 @@ Refaça só os trechos: gere os quadros com `--quadros` e rode `python3 emenda.p
 - [ ] Um objeto atravessando outro, ou sumindo no fundo?
 - [ ] Nome do produto grande na primeira vez, e logo oficial inteira?
 - [ ] Alguma ação cortada pela troca de cena?
+- [ ] Algum objeto se mexe sem som, ou som fora do movimento?
 - [ ] Mais de três recursos de cena no mesmo vídeo?
 - [ ] Emenda da montagem aparecendo no fundo claro?
 - [ ] Frase afirmando algo que o vídeo dele não mostra?
